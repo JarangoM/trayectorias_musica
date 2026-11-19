@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cargos y tipos de actividad — Graduados de Música EAFIT</title>
+<link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body>
+<header class="cab">
+  <div class="migas"><a href="index.html">← Trayectorias de graduados de Música</a></div>
+  <h1>Grupos de cargos y cargos específicos</h1>
+  <div class="subtitulo">Los cargos se agrupan por tipo de actividad (docencia, creación e interpretación, dirección, gestión, investigación). Dentro de cada grupo se muestran los cargos específicos; los cargos no reportados o de actividad no determinada no se incluyen en el detalle.</div>
+  <div class="resumen"><strong id="res-exp"></strong> experiencias · <strong id="res-grad"></strong> graduados · cohorte: <strong id="res-coh"></strong></div>
+  <div class="tabs" role="tablist">
+    <button class="tab activo" role="tab" data-vista="grupos" aria-selected="true">Grupos de cargos</button>
+    <button class="tab" role="tab" data-vista="cargos" aria-selected="false">Cargos por grupo</button>
+  </div>
+  <div class="controles">
+    <div class="grupo-ctrl"><span class="rotulo">Cohorte de grado</span><span id="ctrl-cohorte" class="grupo-ctrl"></span></div>
+    <div class="grupo-ctrl"><span class="rotulo">Contar</span><span id="ctrl-unidad" class="grupo-ctrl"></span></div>
+    <label class="check" id="lbl-nd"><input type="checkbox" id="chk-nd"> Mostrar «tipo de actividad no determinado»</label>
+  </div>
+</header>
+
+<main>
+  <div id="vista-grupos" class="rejilla-2">
+    <section class="tarjeta-g" aria-labelledby="t-grupos">
+      <h2 id="t-grupos">Grupos de cargos (tipo de actividad)</h2>
+      <div class="sub" id="sub-grupos"></div>
+      <div id="barras-grupos"></div>
+    </section>
+    <section class="tarjeta-g" aria-labelledby="t-det">
+      <div class="cab-panel">
+        <div>
+          <div class="titulo-panel"><span class="punto" id="det-punto"></span><span id="t-det"></span></div>
+          <div class="sub" id="det-sub"></div>
+        </div>
+        <div class="grupo-ctrl"><label for="orden" class="rotulo">Ordenar</label>
+          <select id="orden"><option value="desc">Mayor a menor</option><option value="asc">Menor a mayor</option><option value="alfa">Alfabético</option></select>
+        </div>
+      </div>
+      <div class="lista-scroll" id="detalle"></div>
+      <div class="nota" id="det-nota"></div>
+    </section>
+  </div>
+  <div id="vista-cargos" class="rejilla-grupos" hidden></div>
+</main>
+
+<footer class="pie">
+  <p><strong>Cómo leer:</strong> «experiencias» son registros laborales; «graduados» cuenta personas distintas (una persona puede estar en varios grupos). Los nombres de cargo se normalizaron (p. ej. «Docente de violín» → «Docente de instrumento o canto»; «Tutti profesional violín II» → «Músico de orquesta»).</p>
+  <p><strong>Protección de datos:</strong> solo conteos agregados. Un cargo aparece individualmente si lo ocupan 2 o más graduados distintos; el resto se agrupa en «Otros cargos». Las frecuencias describen los registros encontrados, no el mercado laboral completo.</p>
+</footer>
+<div id="tooltip" role="tooltip"></div>
+<script src="datos/musica_datos.js"></script>
+<script src="assets/comun.js"></script>
+<script src="assets/cargos.js"></script>
+</body>
+</html>

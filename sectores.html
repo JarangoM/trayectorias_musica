@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sectores de empleo — Graduados de Música EAFIT</title>
+<link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body>
+<header class="cab">
+  <div class="migas"><a href="index.html">← Trayectorias de graduados de Música</a></div>
+  <h1>Sectores en los que trabajan los graduados</h1>
+  <div class="subtitulo">Distribución de las experiencias laborales por sector del empleador. Haz clic en un sector (en el gráfico o en la leyenda) para ver, a un lado, las organizaciones que más graduados vinculan.</div>
+  <div class="resumen"><strong id="res-exp"></strong> experiencias · <strong id="res-grad"></strong> graduados · cohorte: <strong id="res-coh"></strong></div>
+  <div class="controles">
+    <div class="grupo-ctrl"><span class="rotulo">Cohorte de grado</span><span id="ctrl-cohorte" class="grupo-ctrl"></span></div>
+    <div class="grupo-ctrl"><span class="rotulo">Contar</span><span id="ctrl-unidad" class="grupo-ctrl"></span></div>
+    <label class="check"><input type="checkbox" id="chk-nd"> Incluir «No determinado»</label>
+  </div>
+</header>
+
+<main>
+  <div class="rejilla-2">
+    <section class="tarjeta-g" aria-labelledby="t-sectores">
+      <h2 id="t-sectores">Sectores</h2>
+      <div class="sub" id="sub-sectores"></div>
+      <div class="donut-caja" id="donut"></div>
+    </section>
+    <section class="tarjeta-g" aria-labelledby="t-emp">
+      <div class="cab-panel">
+        <div>
+          <div class="titulo-panel"><span class="punto" id="emp-punto"></span><span id="t-emp"></span></div>
+          <div class="sub" id="emp-sub"></div>
+        </div>
+        <div class="grupo-ctrl"><label for="orden" class="rotulo">Ordenar</label>
+          <select id="orden"><option value="desc">Mayor a menor</option><option value="asc">Menor a mayor</option><option value="alfa">Alfabético</option></select>
+        </div>
+      </div>
+      <div class="lista-scroll" id="empleadores"></div>
+      <div class="nota" id="emp-nota"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="pie">
+  <p><strong>Cómo leer:</strong> «experiencias» son registros laborales (una persona puede tener varios); «graduados» cuenta personas distintas. Con «graduados», una persona aparece en cada sector donde trabajó, por eso los porcentajes se calculan sobre la suma de la vista.</p>
+  <p><strong>Protección de datos:</strong> solo se muestran conteos agregados. Una organización aparece individualmente únicamente si vincula a 2 o más graduados distintos en la vista; el resto se agrupa en «Otros empleadores». Las frecuencias describen los registros encontrados (web, SECOP, PILA, Comfama y encuesta), no el mercado laboral completo.</p>
+</footer>
+<div id="tooltip" role="tooltip"></div>
+<script src="datos/musica_datos.js"></script>
+<script src="assets/comun.js"></script>
+<script src="assets/sectores.js"></script>
+</body>
+</html>
