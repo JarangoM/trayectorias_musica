@@ -2,7 +2,8 @@
 (function () {
   "use strict";
   const D = MUSICA_DATA, $ = (id) => document.getElementById(id);
-  const estado = { vista: location.hash === "#cargos" ? "cargos" : "grupos", coh: "todas", unidad: "exp", nd: false, sel: null, orden: "desc" };
+  const estado = { vista: location.hash === "#cargos" ? "cargos" : "grupos", coh: "todas", unidad: "exp", nd: false, sel: null, orden: "desc", todos: false };
+  const TOP = 15;
   const UNIDADES = [{ id: "exp", label: "Experiencias" }, { id: "grad", label: "Graduados" }];
   const NOMBRE_UNIDAD = { exp: "experiencias", grad: "graduados" };
   const pl = (n, uno, varios) => `${TM.fmt(n)} ${n === 1 ? uno : varios}`;
@@ -37,16 +38,16 @@
   function vistaGrupos() {
     const u = estado.unidad;
     const lista = items().slice().sort((a, b) => b[u] - a[u]);
-    if (!lista.some((i) => i.grupo === estado.sel)) estado.sel = (lista.find((i) => i.grupo !== "no_determinado") || lista[0] || {}).grupo || null;
+    if (estado.sel && !lista.some((i) => i.grupo === estado.sel)) estado.sel = null;   // sin grupo elegido: top general de cargos
     const suma = lista.reduce((s, i) => s + i[u], 0), max = Math.max(1, ...lista.map((i) => i[u]));
-    $("sub-grupos").textContent = `${NOMBRE_UNIDAD[u][0].toUpperCase() + NOMBRE_UNIDAD[u].slice(1)} por tipo de actividad. Haz clic en un grupo para ver sus cargos.`;
+    $("sub-grupos").textContent = `${NOMBRE_UNIDAD[u][0].toUpperCase() + NOMBRE_UNIDAD[u].slice(1)} por tipo de actividad. Haz clic en un grupo para ver sus cargos (otro clic vuelve al top general).`;
     const cont = $("barras-grupos");
     cont.innerHTML = "";
     lista.forEach((i) => {
       const g = grupo(i.grupo), col = TM.color(g);
       const b = TM.el("button", { type: "button", className: "fila-barra btn" + (i.grupo === estado.sel ? " sel" : "") }, cont);
       b.innerHTML = `<div class="nom">${TM.esc(g.nombre)}</div><div class="pista"><div class="relleno" style="width:${(100 * i[u]) / max}%;background:${col}"></div></div><div class="num">${TM.fmt(i[u])}</div>`;
-      b.addEventListener("click", () => { estado.sel = i.grupo; dibujar(); });
+      b.addEventListener("click", () => { estado.sel = estado.sel === i.grupo ? null : i.grupo; estado.todos = false; TM.ocultarTip(); dibujar(); });
       b.addEventListener("mousemove", (e) => TM.mostrarTip(`<strong>${TM.esc(g.nombre)}</strong><br>${TM.fmt(i.exp)} experiencias · ${TM.fmt(i.grad)} graduados<br>${TM.pct(i[u], suma)} de la vista`, e));
       b.addEventListener("mouseleave", TM.ocultarTip);
     });
@@ -56,28 +57,45 @@
   function detalle(lista) {
     const cont = $("detalle");
     cont.innerHTML = "";
-    const it = lista.find((i) => i.grupo === estado.sel);
-    if (!it) { $("t-det").textContent = "Sin datos"; return; }
-    const g = grupo(it.grupo), col = TM.color(g), u = estado.unidad;
+    const general = !estado.sel;
+    const it = general ? D.cargo_datos[estado.coh].general : lista.find((i) => i.grupo === estado.sel);
+    const u = estado.unidad;
+    $("btn-general").hidden = general;
+    $("btn-todos").hidden = true;
+    if (!it) { $("t-det").textContent = "Sin datos"; $("det-nota").textContent = ""; return; }
+    const g = general ? null : grupo(it.grupo), col = general ? "var(--acento)" : TM.color(g);
     $("det-punto").style.background = col;
-    $("t-det").textContent = `Cargos — ${g.nombre}`;
-    if (it.grupo === "no_determinado") {
+    $("t-det").textContent = general ? "Top cargos — todos los grupos" : `Cargos — ${g.nombre}`;
+    if (!general && it.grupo === "no_determinado") {
       $("det-sub").textContent = `${TM.fmt(it.exp)} experiencias · ${TM.fmt(it.grad)} graduados.`;
       cont.innerHTML = '<div class="vacio">Son experiencias sin tipo de actividad determinado (por ejemplo, registros de cotización sin cargo). No se detallan cargos.</div>';
       $("det-nota").textContent = "";
       return;
     }
-    $("det-sub").textContent = `${TM.fmt(it.exp)} experiencias · ${TM.fmt(it.grad)} graduados. ${it.grupo === "no_musical" ? "Lista completa de ocupaciones no relacionadas con la música." : "Cargos ocupados por 2 o más graduados."}`;
+    const aviso = general ? "Cargos ocupados por 2 o más graduados, de los grupos con tipo de actividad determinado." : (it.grupo === "no_musical" ? "Lista completa de ocupaciones no relacionadas con la música." : "Cargos ocupados por 2 o más graduados.");
+    $("det-sub").textContent = `${TM.fmt(it.exp)} experiencias · ${TM.fmt(it.grad)} graduados. ${aviso}`;
     if (!it.cargos.length) cont.innerHTML = '<div class="vacio">Ningún cargo de este grupo lo ocupan 2 o más graduados.</div>';
-    const filas = TM.ordenar(filasCargos(it), estado.orden, (c) => c.valor, (c) => c.nombre).map((c) => ({
-      nombre: c.nombre, valor: c.valor, tip: `<strong>${TM.esc(c.nombre)}</strong><br>${TM.fmt(c.exp)} experiencias · ${TM.fmt(c.grad)} graduados`,
+    const base = it.cargos.map((c) => ({ nombre: c.cargo, valor: c[u], exp: c.exp, grad: c.grad, grupo: c.grupo }));
+    let lista2 = TM.ordenar(base, estado.orden, (c) => c.valor, (c) => c.nombre);
+    const total = lista2.length, recortar = general && !estado.todos && total > TOP;
+    if (recortar) lista2 = TM.ordenar(base, "desc", (c) => c.valor, (c) => c.nombre).slice(0, TOP);
+    const filas = lista2.map((c) => ({
+      nombre: c.nombre, valor: c.valor, color: general ? TM.color(grupo(c.grupo)) : undefined,
+      tip: `<strong>${TM.esc(c.nombre)}</strong><br>${TM.fmt(c.exp)} experiencias · ${TM.fmt(c.grad)} graduados${general ? "<br>Grupo: " + TM.esc(grupo(c.grupo).nombre) : ""}`,
     }));
     TM.barras(cont, filas, col);
+    const b = $("btn-todos");
+    b.hidden = !(general && total > TOP);
+    b.textContent = estado.todos ? `Ver solo el top ${TOP}` : `Ver los ${total} cargos`;
     const n = [];
+    if (general) n.push("El color de cada barra indica el grupo de cargos (tipo de actividad).");
     if (it.otros_cargos) n.push(`Otros cargos: ${pl(it.otros_cargos.cargos, "denominación", "denominaciones")} con un solo graduado (${pl(it.otros_cargos.exp, "experiencia", "experiencias")}).`);
     if (it.sin_cargo) n.push(`Sin cargo determinado: ${TM.fmt(it.sin_cargo.exp)} experiencias (no se grafican).`);
     $("det-nota").textContent = n.join(" ");
   }
+
+  $("btn-general").addEventListener("click", () => { estado.sel = null; estado.todos = false; dibujar(); });
+  $("btn-todos").addEventListener("click", () => { estado.todos = !estado.todos; dibujar(); });
 
   // ── Vista 2: un donut por grupo con sus cargos ─────────────────────────
   function vistaCargos() {

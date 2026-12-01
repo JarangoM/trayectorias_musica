@@ -1,6 +1,6 @@
 // Generado por _build_data.py — datos agregados; no editar a mano.
 const MUSICA_DATA = {
- "generado": "2026-12-01T15:00:07",
+ "generado": "2026-12-01T15:07:02",
  "programa": "Música · Universidad EAFIT",
  "universo": {
   "experiencias": 696,
@@ -2177,7 +2177,136 @@ const MUSICA_DATA = {
      "exp": 319,
      "grad": 166
     }
-   ]
+   ],
+   "general": {
+    "exp": 376,
+    "grad": 182,
+    "cargos": [
+     {
+      "cargo": "Docente de música",
+      "grupo": "musical_docencia",
+      "exp": 52,
+      "grad": 45
+     },
+     {
+      "cargo": "Docente (área no especificada)",
+      "grupo": "musical_docencia",
+      "exp": 43,
+      "grad": 38
+     },
+     {
+      "cargo": "Músico de orquesta",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 29,
+      "grad": 26
+     },
+     {
+      "cargo": "Intérprete instrumentista",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 30,
+      "grad": 24
+     },
+     {
+      "cargo": "Director musical",
+      "grupo": "musical_direccion",
+      "exp": 48,
+      "grad": 22
+     },
+     {
+      "cargo": "Gestor cultural",
+      "grupo": "musical_gestion",
+      "exp": 24,
+      "grad": 21
+     },
+     {
+      "cargo": "Compositor",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 25,
+      "grad": 17
+     },
+     {
+      "cargo": "Docente universitario",
+      "grupo": "musical_docencia",
+      "exp": 22,
+      "grad": 16
+     },
+     {
+      "cargo": "Investigador",
+      "grupo": "musical_investigacion",
+      "exp": 18,
+      "grad": 16
+     },
+     {
+      "cargo": "Cantante",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 18,
+      "grad": 9
+     },
+     {
+      "cargo": "Docente de instrumento o canto",
+      "grupo": "musical_docencia",
+      "exp": 10,
+      "grad": 8
+     },
+     {
+      "cargo": "Productor musical",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 7,
+      "grad": 7
+     },
+     {
+      "cargo": "Coordinador o líder de proyectos y programas",
+      "grupo": "musical_gestion",
+      "exp": 5,
+      "grad": 5
+     },
+     {
+      "cargo": "Director o coordinador de escuela de música",
+      "grupo": "musical_gestion",
+      "exp": 5,
+      "grad": 5
+     },
+     {
+      "cargo": "Arreglista",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 4,
+      "grad": 4
+     },
+     {
+      "cargo": "Directivo de organización cultural",
+      "grupo": "musical_gestion",
+      "exp": 4,
+      "grad": 4
+     },
+     {
+      "cargo": "Artista formador",
+      "grupo": "musical_docencia",
+      "exp": 4,
+      "grad": 3
+     },
+     {
+      "cargo": "Docente universitario",
+      "grupo": "musical_direccion",
+      "exp": 2,
+      "grad": 2
+     },
+     {
+      "cargo": "Ingeniero o diseñador de sonido",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 2,
+      "grad": 2
+     }
+    ],
+    "otros_cargos": {
+     "cargos": 21,
+     "exp": 24,
+     "grad": 21
+    },
+    "sin_cargo": {
+     "exp": 1,
+     "grad": 1
+    }
+   }
   },
   "2002-2009": {
    "total": {
@@ -2310,7 +2439,79 @@ const MUSICA_DATA = {
      "exp": 57,
      "grad": 24
     }
-   ]
+   ],
+   "general": {
+    "exp": 94,
+    "grad": 33,
+    "cargos": [
+     {
+      "cargo": "Docente (área no especificada)",
+      "grupo": "musical_docencia",
+      "exp": 11,
+      "grad": 10
+     },
+     {
+      "cargo": "Compositor",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 14,
+      "grad": 9
+     },
+     {
+      "cargo": "Docente universitario",
+      "grupo": "musical_docencia",
+      "exp": 11,
+      "grad": 9
+     },
+     {
+      "cargo": "Investigador",
+      "grupo": "musical_investigacion",
+      "exp": 10,
+      "grad": 9
+     },
+     {
+      "cargo": "Docente de música",
+      "grupo": "musical_docencia",
+      "exp": 10,
+      "grad": 6
+     },
+     {
+      "cargo": "Músico de orquesta",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 7,
+      "grad": 6
+     },
+     {
+      "cargo": "Intérprete instrumentista",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 6,
+      "grad": 5
+     },
+     {
+      "cargo": "Director musical",
+      "grupo": "musical_direccion",
+      "exp": 13,
+      "grad": 4
+     },
+     {
+      "cargo": "Productor musical",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 3,
+      "grad": 3
+     },
+     {
+      "cargo": "Docente universitario",
+      "grupo": "musical_direccion",
+      "exp": 2,
+      "grad": 2
+     }
+    ],
+    "otros_cargos": {
+     "cargos": 6,
+     "exp": 7,
+     "grad": 6
+    },
+    "sin_cargo": null
+   }
   },
   "2010-2014": {
    "total": {
@@ -2470,7 +2671,91 @@ const MUSICA_DATA = {
      "exp": 53,
      "grad": 30
     }
-   ]
+   ],
+   "general": {
+    "exp": 85,
+    "grad": 40,
+    "cargos": [
+     {
+      "cargo": "Docente (área no especificada)",
+      "grupo": "musical_docencia",
+      "exp": 11,
+      "grad": 10
+     },
+     {
+      "cargo": "Intérprete instrumentista",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 10,
+      "grad": 8
+     },
+     {
+      "cargo": "Director musical",
+      "grupo": "musical_direccion",
+      "exp": 13,
+      "grad": 7
+     },
+     {
+      "cargo": "Docente de música",
+      "grupo": "musical_docencia",
+      "exp": 6,
+      "grad": 6
+     },
+     {
+      "cargo": "Músico de orquesta",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 6,
+      "grad": 4
+     },
+     {
+      "cargo": "Docente universitario",
+      "grupo": "musical_docencia",
+      "exp": 7,
+      "grad": 3
+     },
+     {
+      "cargo": "Cantante",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 5,
+      "grad": 3
+     },
+     {
+      "cargo": "Compositor",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 5,
+      "grad": 3
+     },
+     {
+      "cargo": "Gestor cultural",
+      "grupo": "musical_gestion",
+      "exp": 5,
+      "grad": 3
+     },
+     {
+      "cargo": "Investigador",
+      "grupo": "musical_investigacion",
+      "exp": 3,
+      "grad": 3
+     },
+     {
+      "cargo": "Director o coordinador de escuela de música",
+      "grupo": "musical_gestion",
+      "exp": 2,
+      "grad": 2
+     },
+     {
+      "cargo": "Docente de instrumento o canto",
+      "grupo": "musical_docencia",
+      "exp": 2,
+      "grad": 2
+     }
+    ],
+    "otros_cargos": {
+     "cargos": 9,
+     "exp": 10,
+     "grad": 9
+    },
+    "sin_cargo": null
+   }
   },
   "2015-2019": {
    "total": {
@@ -2637,7 +2922,100 @@ const MUSICA_DATA = {
      "exp": 122,
      "grad": 57
     }
-   ]
+   ],
+   "general": {
+    "exp": 114,
+    "grad": 57,
+    "cargos": [
+     {
+      "cargo": "Docente de música",
+      "grupo": "musical_docencia",
+      "exp": 20,
+      "grad": 18
+     },
+     {
+      "cargo": "Docente (área no especificada)",
+      "grupo": "musical_docencia",
+      "exp": 16,
+      "grad": 13
+     },
+     {
+      "cargo": "Músico de orquesta",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 9,
+      "grad": 9
+     },
+     {
+      "cargo": "Gestor cultural",
+      "grupo": "musical_gestion",
+      "exp": 8,
+      "grad": 8
+     },
+     {
+      "cargo": "Director musical",
+      "grupo": "musical_direccion",
+      "exp": 18,
+      "grad": 7
+     },
+     {
+      "cargo": "Intérprete instrumentista",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 9,
+      "grad": 6
+     },
+     {
+      "cargo": "Cantante",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 6,
+      "grad": 3
+     },
+     {
+      "cargo": "Investigador",
+      "grupo": "musical_investigacion",
+      "exp": 4,
+      "grad": 3
+     },
+     {
+      "cargo": "Arreglista",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 3,
+      "grad": 3
+     },
+     {
+      "cargo": "Compositor",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 3,
+      "grad": 3
+     },
+     {
+      "cargo": "Director o coordinador de escuela de música",
+      "grupo": "musical_gestion",
+      "exp": 3,
+      "grad": 3
+     },
+     {
+      "cargo": "Artista formador",
+      "grupo": "musical_docencia",
+      "exp": 2,
+      "grad": 2
+     },
+     {
+      "cargo": "Docente universitario",
+      "grupo": "musical_docencia",
+      "exp": 2,
+      "grad": 2
+     }
+    ],
+    "otros_cargos": {
+     "cargos": 10,
+     "exp": 11,
+     "grad": 9
+    },
+    "sin_cargo": {
+     "exp": 1,
+     "grad": 1
+    }
+   }
   },
   "2020-2026": {
    "total": {
@@ -2814,7 +3192,91 @@ const MUSICA_DATA = {
      "exp": 87,
      "grad": 55
     }
-   ]
+   ],
+   "general": {
+    "exp": 83,
+    "grad": 52,
+    "cargos": [
+     {
+      "cargo": "Docente de música",
+      "grupo": "musical_docencia",
+      "exp": 16,
+      "grad": 15
+     },
+     {
+      "cargo": "Gestor cultural",
+      "grupo": "musical_gestion",
+      "exp": 10,
+      "grad": 9
+     },
+     {
+      "cargo": "Músico de orquesta",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 7,
+      "grad": 7
+     },
+     {
+      "cargo": "Docente de instrumento o canto",
+      "grupo": "musical_docencia",
+      "exp": 7,
+      "grad": 5
+     },
+     {
+      "cargo": "Docente (área no especificada)",
+      "grupo": "musical_docencia",
+      "exp": 5,
+      "grad": 5
+     },
+     {
+      "cargo": "Intérprete instrumentista",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 5,
+      "grad": 5
+     },
+     {
+      "cargo": "Director musical",
+      "grupo": "musical_direccion",
+      "exp": 4,
+      "grad": 4
+     },
+     {
+      "cargo": "Cantante",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 7,
+      "grad": 3
+     },
+     {
+      "cargo": "Productor musical",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 3,
+      "grad": 3
+     },
+     {
+      "cargo": "Compositor",
+      "grupo": "musical_creacion_interpretacion",
+      "exp": 3,
+      "grad": 2
+     },
+     {
+      "cargo": "Coordinador o líder de proyectos y programas",
+      "grupo": "musical_gestion",
+      "exp": 2,
+      "grad": 2
+     },
+     {
+      "cargo": "Docente universitario",
+      "grupo": "musical_docencia",
+      "exp": 2,
+      "grad": 2
+     }
+    ],
+    "otros_cargos": {
+     "cargos": 11,
+     "exp": 12,
+     "grad": 11
+    },
+    "sin_cargo": null
+   }
   }
  }
 };

@@ -290,7 +290,15 @@ for cid, _ in COHORTES:
             item["otros_cargos"] = {"cargos": int(resto.cargo.nunique()), **cuenta(resto)} if len(resto) else None
             item["sin_cargo"] = cuenta(x[x.cargo.isna()]) if x.cargo.isna().any() else None
         gi.append(item)
-    cargo_datos[cid] = {"total": cuenta(v), "items": gi}
+    cg = v[v.cargo.notna() & (v.grupo != "no_determinado")]
+    tg = cg.groupby(["grupo", "cargo"]).agg(exp=("experience_id", "size"), grad=("graduate_id", "nunique")).reset_index()
+    vis_g = tg[tg.grad >= K].sort_values(["grad", "exp", "cargo"], ascending=[False, False, True])
+    resto_g = cg.merge(vis_g[["grupo", "cargo"]], on=["grupo", "cargo"], how="left", indicator=True)
+    resto_g = resto_g[resto_g["_merge"] == "left_only"]
+    general = {**cuenta(cg), "cargos": [{"cargo": r.cargo, "grupo": r.grupo, "exp": int(r.exp), "grad": int(r.grad)} for r in vis_g.itertuples()],
+               "otros_cargos": {"cargos": int(len(resto_g.drop_duplicates(["grupo", "cargo"]))), **cuenta(resto_g)} if len(resto_g) else None,
+               "sin_cargo": cuenta(v[v.cargo.isna() & (v.grupo != "no_determinado")]) if (v.cargo.isna() & (v.grupo != "no_determinado")).any() else None}
+    cargo_datos[cid] = {"total": cuenta(v), "items": gi, "general": general}
 
 salida = {
     "generado": time.strftime("%Y-%m-%dT%H:%M:%S"),

@@ -6,7 +6,7 @@ Visualizaciones interactivas (JavaScript + SVG, sin dependencias ni servidor) de
 |---|---|
 | `index.html` | Portada con las tres visualizaciones |
 | `sectores.html` | Barras de graduados y experiencias por sector del empleador (por cohorte de grado). A un lado se ve el top de empleadores en general (con el color del sector principal de cada organización); al hacer clic en la barra de un sector aparece la lista de sus empleadores |
-| `cargos.html` | Pestaña 1: grupos de cargos (tipo de actividad) con el detalle de cargos específicos a un lado. Pestaña 2 (`#cargos`): un gráfico por grupo con sus cargos |
+| `cargos.html` | Pestaña 1: grupos de cargos (tipo de actividad) con el top de cargos general a un lado (y los cargos del grupo al hacer clic en su barra). Pestaña 2 (`#cargos`): un gráfico por grupo con sus cargos |
 
 Se abre directamente `index.html` en el navegador (o con GitHub Pages).
 
