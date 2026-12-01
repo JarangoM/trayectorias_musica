@@ -161,7 +161,7 @@ def cargo_norm(occ, act):
             return "Docente de música"
         if "docente de aula" in o:
             return "Docente de aula"
-        return "Docente (área no especificada)"
+        return "Docente de música"   # docente sin área especificada: se une a «Docente de música»
     if act == "musical_creacion_interpretacion":
         if "compositor" in o:
             return "Compositor"

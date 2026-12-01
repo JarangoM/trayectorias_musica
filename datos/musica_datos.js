@@ -1,6 +1,6 @@
 // Generado por _build_data.py — datos agregados; no editar a mano.
 const MUSICA_DATA = {
- "generado": "2026-12-01T15:07:02",
+ "generado": "2026-12-01T15:11:31",
  "programa": "Música · Universidad EAFIT",
  "universo": {
   "experiencias": 696,
@@ -1926,13 +1926,8 @@ const MUSICA_DATA = {
      "cargos": [
       {
        "cargo": "Docente de música",
-       "exp": 52,
-       "grad": 45
-      },
-      {
-       "cargo": "Docente (área no especificada)",
-       "exp": 43,
-       "grad": 38
+       "exp": 95,
+       "grad": 79
       },
       {
        "cargo": "Docente universitario",
@@ -2185,14 +2180,8 @@ const MUSICA_DATA = {
      {
       "cargo": "Docente de música",
       "grupo": "musical_docencia",
-      "exp": 52,
-      "grad": 45
-     },
-     {
-      "cargo": "Docente (área no especificada)",
-      "grupo": "musical_docencia",
-      "exp": 43,
-      "grad": 38
+      "exp": 95,
+      "grad": 79
      },
      {
       "cargo": "Músico de orquesta",
@@ -2320,19 +2309,14 @@ const MUSICA_DATA = {
      "grad": 19,
      "cargos": [
       {
-       "cargo": "Docente (área no especificada)",
-       "exp": 11,
-       "grad": 10
+       "cargo": "Docente de música",
+       "exp": 21,
+       "grad": 14
       },
       {
        "cargo": "Docente universitario",
        "exp": 11,
        "grad": 9
-      },
-      {
-       "cargo": "Docente de música",
-       "exp": 10,
-       "grad": 6
       }
      ],
      "otros_cargos": null,
@@ -2445,10 +2429,10 @@ const MUSICA_DATA = {
     "grad": 33,
     "cargos": [
      {
-      "cargo": "Docente (área no especificada)",
+      "cargo": "Docente de música",
       "grupo": "musical_docencia",
-      "exp": 11,
-      "grad": 10
+      "exp": 21,
+      "grad": 14
      },
      {
       "cargo": "Compositor",
@@ -2467,12 +2451,6 @@ const MUSICA_DATA = {
       "grupo": "musical_investigacion",
       "exp": 10,
       "grad": 9
-     },
-     {
-      "cargo": "Docente de música",
-      "grupo": "musical_docencia",
-      "exp": 10,
-      "grad": 6
      },
      {
       "cargo": "Músico de orquesta",
@@ -2525,14 +2503,9 @@ const MUSICA_DATA = {
      "grad": 18,
      "cargos": [
       {
-       "cargo": "Docente (área no especificada)",
-       "exp": 11,
-       "grad": 10
-      },
-      {
        "cargo": "Docente de música",
-       "exp": 6,
-       "grad": 6
+       "exp": 17,
+       "grad": 16
       },
       {
        "cargo": "Docente universitario",
@@ -2677,10 +2650,10 @@ const MUSICA_DATA = {
     "grad": 40,
     "cargos": [
      {
-      "cargo": "Docente (área no especificada)",
+      "cargo": "Docente de música",
       "grupo": "musical_docencia",
-      "exp": 11,
-      "grad": 10
+      "exp": 17,
+      "grad": 16
      },
      {
       "cargo": "Intérprete instrumentista",
@@ -2693,12 +2666,6 @@ const MUSICA_DATA = {
       "grupo": "musical_direccion",
       "exp": 13,
       "grad": 7
-     },
-     {
-      "cargo": "Docente de música",
-      "grupo": "musical_docencia",
-      "exp": 6,
-      "grad": 6
      },
      {
       "cargo": "Músico de orquesta",
@@ -2770,13 +2737,8 @@ const MUSICA_DATA = {
      "cargos": [
       {
        "cargo": "Docente de música",
-       "exp": 20,
-       "grad": 18
-      },
-      {
-       "cargo": "Docente (área no especificada)",
-       "exp": 16,
-       "grad": 13
+       "exp": 36,
+       "grad": 30
       },
       {
        "cargo": "Artista formador",
@@ -2930,14 +2892,8 @@ const MUSICA_DATA = {
      {
       "cargo": "Docente de música",
       "grupo": "musical_docencia",
-      "exp": 20,
-      "grad": 18
-     },
-     {
-      "cargo": "Docente (área no especificada)",
-      "grupo": "musical_docencia",
-      "exp": 16,
-      "grad": 13
+      "exp": 36,
+      "grad": 30
      },
      {
       "cargo": "Músico de orquesta",
@@ -3030,17 +2986,12 @@ const MUSICA_DATA = {
      "cargos": [
       {
        "cargo": "Docente de música",
-       "exp": 16,
-       "grad": 15
+       "exp": 21,
+       "grad": 19
       },
       {
        "cargo": "Docente de instrumento o canto",
        "exp": 7,
-       "grad": 5
-      },
-      {
-       "cargo": "Docente (área no especificada)",
-       "exp": 5,
        "grad": 5
       },
       {
@@ -3200,8 +3151,8 @@ const MUSICA_DATA = {
      {
       "cargo": "Docente de música",
       "grupo": "musical_docencia",
-      "exp": 16,
-      "grad": 15
+      "exp": 21,
+      "grad": 19
      },
      {
       "cargo": "Gestor cultural",
@@ -3219,12 +3170,6 @@ const MUSICA_DATA = {
       "cargo": "Docente de instrumento o canto",
       "grupo": "musical_docencia",
       "exp": 7,
-      "grad": 5
-     },
-     {
-      "cargo": "Docente (área no especificada)",
-      "grupo": "musical_docencia",
-      "exp": 5,
       "grad": 5
      },
      {
