@@ -87,6 +87,9 @@ def bonito(s):
 
 
 m["org_norm"] = m.organization.map(norm_org)
+# Reasignaciones de sector acordadas para la visualización (no modifican la base)
+m.loc[m.org_norm == "municipio de copacabana", "sector"] = "Gestión y política cultural (pública)"
+m.loc[m.organization.map(lambda o: "cantoalegre" in sin_tildes(o).lower()), "sector"] = "Educación"
 vis = m[m.org_norm.notna()].groupby("org_norm").organization.agg(lambda s: s.value_counts().index[0])
 ACENTOS = {"Fundacion": "Fundación", "Corporacion": "Corporación", "Tecnologico": "Tecnológico", "Tecnologica": "Tecnológica", "Educacion": "Educación", "Compania": "Compañía", "Musica": "Música",
            "Britanico": "Británico", "Medellin": "Medellín", "Filarmonica": "Filarmónica", "Sinfonica": "Sinfónica", "Institucion": "Institución", "Catolica": "Católica",
@@ -198,7 +201,36 @@ def cargo_norm(occ, act):
     return None
 
 
-m["cargo"] = [cargo_norm(o, a) for o, a in zip(m.occupation, m.activity_type)]
+CONTRATOS = [  # (texto del objeto contractual, descripción sin empleador)
+    ("bienestar institucional", "Apoyo a bienestar institucional"), ("obras de interes patrimonial", "Venta de obras patrimoniales a una biblioteca"),
+    ("innovacion educativa", "Apoyo en innovación educativa"), ("derechos de las mujeres", "Promoción de derechos de las mujeres"),
+    ("centro de innovacion", "Diseño de proyectos de innovación"), ("infancia adolescencia", "Apoyo en programas de infancia y juventud"),
+    ("comunicacionales", "Apoyo en comunicaciones"), ("extension y proyeccion", "Apoyo a extensión y proyección institucional"),
+    ("adultos mayores", "Apoyo a programas de adulto mayor")]
+
+
+def no_musical_detalle(occ, evidencia):
+    """Nombre específico de una ocupación no musical (del cargo o, si es genérico, del objeto del contrato)."""
+    o = sin_tildes(occ).lower().strip()
+    e = " ".join(sin_tildes(evidencia).lower().replace(";", " ").split())
+    if o == "otra ocupacion no musical":
+        return next((d for t, d in CONTRATOS if t in e), "Otra ocupación (sin descripción)")
+    if "ingles" in o or "area «ingles" in e:
+        return "Docente de inglés"
+    if "area «italiano" in e:
+        return "Docente de italiano"
+    if "juridicas" in e:
+        return "Docente de ciencias jurídicas"
+    if "idioma" in o:
+        return "Docente de idiomas"
+    if "housekeeping" in o:
+        return "Servicio de habitaciones en hotel (housekeeping)"
+    if o == "administradora":
+        return "Administración"
+    return occ.strip()
+
+
+m["cargo"] = [no_musical_detalle(o, e) if a == "no_musical" else cargo_norm(o, a) for o, a, e in zip(m.occupation, m.activity_type, m.evidence_excerpt)]
 m["grupo"] = m.activity_type
 
 SECT = [  # id, nombre, color claro, color oscuro  (orden de presentación)
@@ -250,7 +282,7 @@ for cid, _ in COHORTES:
         if g != "no_determinado":
             c = x[x.cargo.notna()]
             t = c.groupby("cargo").agg(exp=("experience_id", "size"), grad=("graduate_id", "nunique")).reset_index()
-            vis_ = t[t.grad >= K].sort_values(["grad", "exp", "cargo"], ascending=[False, False, True])
+            vis_ = t[t.grad >= (1 if g == "no_musical" else K)].sort_values(["grad", "exp", "cargo"], ascending=[False, False, True])
             item["cargos"] = [{"cargo": r.cargo, "exp": int(r.exp), "grad": int(r.grad)} for r in vis_.itertuples()]
             resto = c[~c.cargo.isin(vis_.cargo)]
             item["otros_cargos"] = {"cargos": int(resto.cargo.nunique()), **cuenta(resto)} if len(resto) else None

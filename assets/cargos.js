@@ -67,7 +67,7 @@
       $("det-nota").textContent = "";
       return;
     }
-    $("det-sub").textContent = `${TM.fmt(it.exp)} experiencias · ${TM.fmt(it.grad)} graduados. Cargos ocupados por 2 o más graduados.`;
+    $("det-sub").textContent = `${TM.fmt(it.exp)} experiencias · ${TM.fmt(it.grad)} graduados. ${it.grupo === "no_musical" ? "Lista completa de ocupaciones no relacionadas con la música." : "Cargos ocupados por 2 o más graduados."}`;
     if (!it.cargos.length) cont.innerHTML = '<div class="vacio">Ningún cargo de este grupo lo ocupan 2 o más graduados.</div>';
     const filas = TM.ordenar(filasCargos(it), estado.orden, (c) => c.valor, (c) => c.nombre).map((c) => ({
       nombre: c.nombre, valor: c.valor, tip: `<strong>${TM.esc(c.nombre)}</strong><br>${TM.fmt(c.exp)} experiencias · ${TM.fmt(c.grad)} graduados`,

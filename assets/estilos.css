@@ -101,6 +101,20 @@ main { padding: 20px 28px 48px; }
 .titulo-panel { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 700; }
 .vacio { color: var(--tenue); font-size: 0.9rem; padding: 14px 0; }
 
+/* barras agrupadas por sector */
+.rejilla-sectores { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 1100px) { .rejilla-sectores { grid-template-columns: minmax(0, 1fr); } }
+.grafico-scroll { overflow-x: auto; }
+.grafico-scroll svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.grupo-barra { cursor: pointer; }
+.grupo-barra .fondo { fill: transparent; }
+.grupo-barra:hover .fondo, .grupo-barra.sel .fondo { fill: var(--panel-2); }
+.eje { fill: var(--tenue); font-size: 12px; }
+.eje-titulo { fill: var(--texto); font-size: 12.5px; font-weight: 700; }
+.valor { fill: var(--texto); font-size: 12px; text-anchor: middle; }
+.leyenda-barras { display: flex; gap: 20px; justify-content: center; font-size: 0.85rem; margin-top: 6px; }
+.leyenda-barras i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; }
+
 /* cuadrícula de donuts por grupo */
 .rejilla-grupos { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
 .mini-donut { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 16px; }

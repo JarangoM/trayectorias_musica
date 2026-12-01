@@ -1,6 +1,6 @@
 // Generado por _build_data.py — datos agregados; no editar a mano.
 const MUSICA_DATA = {
- "generado": "2026-11-18T21:00:49",
+ "generado": "2026-12-01T12:31:00",
  "programa": "Música · Universidad EAFIT",
  "universo": {
   "experiencias": 696,
@@ -127,8 +127,8 @@ const MUSICA_DATA = {
    "items": [
     {
      "sector": "Educación",
-     "exp": 315,
-     "grad": 164,
+     "exp": 322,
+     "grad": 167,
      "empleadores": [
       {
        "nombre": "Universidad EAFIT",
@@ -164,6 +164,11 @@ const MUSICA_DATA = {
        "nombre": "Corporación Educativa Colombo Británico",
        "exp": 5,
        "grad": 5
+      },
+      {
+       "nombre": "Corporación Cantoalegre",
+       "exp": 6,
+       "grad": 4
       },
       {
        "nombre": "Colegio Montessori",
@@ -252,9 +257,9 @@ const MUSICA_DATA = {
       }
      ],
      "otros_empleadores": {
-      "organizaciones": 82,
-      "exp": 84,
-      "grad": 61
+      "organizaciones": 83,
+      "exp": 85,
+      "grad": 62
      },
      "sin_organizacion": {
       "exp": 8,
@@ -263,8 +268,8 @@ const MUSICA_DATA = {
     },
     {
      "sector": "Gestión y política cultural (pública)",
-     "exp": 76,
-     "grad": 53,
+     "exp": 78,
+     "grad": 55,
      "empleadores": [
       {
        "nombre": "Red de Músicas de Medellín",
@@ -298,6 +303,11 @@ const MUSICA_DATA = {
       },
       {
        "nombre": "Instituto de Cultura y Patrimonio de Antioquia",
+       "exp": 2,
+       "grad": 2
+      },
+      {
+       "nombre": "Municipio de Copacabana",
        "exp": 2,
        "grad": 2
       },
@@ -372,18 +382,12 @@ const MUSICA_DATA = {
     },
     {
      "sector": "Industria musical y de entretenimiento",
-     "exp": 45,
-     "grad": 34,
-     "empleadores": [
-      {
-       "nombre": "Corporación Cantoalegre",
-       "exp": 6,
-       "grad": 4
-      }
-     ],
+     "exp": 38,
+     "grad": 30,
+     "empleadores": [],
      "otros_empleadores": {
-      "organizaciones": 31,
-      "exp": 33,
+      "organizaciones": 30,
+      "exp": 32,
       "grad": 26
      },
      "sin_organizacion": {
@@ -393,15 +397,9 @@ const MUSICA_DATA = {
     },
     {
      "sector": "Sector público no cultural",
-     "exp": 12,
-     "grad": 12,
-     "empleadores": [
-      {
-       "nombre": "Municipio de Copacabana",
-       "exp": 2,
-       "grad": 2
-      }
-     ],
+     "exp": 10,
+     "grad": 10,
+     "empleadores": [],
      "otros_empleadores": {
       "organizaciones": 10,
       "exp": 10,
@@ -613,7 +611,7 @@ const MUSICA_DATA = {
    "items": [
     {
      "sector": "Educación",
-     "exp": 66,
+     "exp": 67,
      "grad": 38,
      "empleadores": [
       {
@@ -648,9 +646,9 @@ const MUSICA_DATA = {
       }
      ],
      "otros_empleadores": {
-      "organizaciones": 21,
-      "exp": 21,
-      "grad": 15
+      "organizaciones": 22,
+      "exp": 22,
+      "grad": 16
      },
      "sin_organizacion": {
       "exp": 1,
@@ -705,13 +703,13 @@ const MUSICA_DATA = {
     },
     {
      "sector": "Industria musical y de entretenimiento",
-     "exp": 11,
-     "grad": 9,
+     "exp": 10,
+     "grad": 8,
      "empleadores": [],
      "otros_empleadores": {
-      "organizaciones": 9,
-      "exp": 10,
-      "grad": 8
+      "organizaciones": 8,
+      "exp": 9,
+      "grad": 7
      },
      "sin_organizacion": {
       "exp": 1,
@@ -772,8 +770,8 @@ const MUSICA_DATA = {
    "items": [
     {
      "sector": "Educación",
-     "exp": 102,
-     "grad": 52,
+     "exp": 103,
+     "grad": 53,
      "empleadores": [
       {
        "nombre": "Fundación Universidad de Antioquia",
@@ -847,9 +845,9 @@ const MUSICA_DATA = {
       }
      ],
      "otros_empleadores": {
-      "organizaciones": 26,
-      "exp": 27,
-      "grad": 21
+      "organizaciones": 27,
+      "exp": 28,
+      "grad": 22
      },
      "sin_organizacion": {
       "exp": 2,
@@ -858,8 +856,8 @@ const MUSICA_DATA = {
     },
     {
      "sector": "Gestión y política cultural (pública)",
-     "exp": 33,
-     "grad": 22,
+     "exp": 34,
+     "grad": 23,
      "empleadores": [
       {
        "nombre": "Municipio de Guarne",
@@ -888,9 +886,9 @@ const MUSICA_DATA = {
       }
      ],
      "otros_empleadores": {
-      "organizaciones": 16,
-      "exp": 17,
-      "grad": 12
+      "organizaciones": 17,
+      "exp": 18,
+      "grad": 13
      },
      "sin_organizacion": null
     },
@@ -932,12 +930,12 @@ const MUSICA_DATA = {
     },
     {
      "sector": "Industria musical y de entretenimiento",
-     "exp": 8,
+     "exp": 7,
      "grad": 7,
      "empleadores": [],
      "otros_empleadores": {
-      "organizaciones": 7,
-      "exp": 7,
+      "organizaciones": 6,
+      "exp": 6,
       "grad": 6
      },
      "sin_organizacion": {
@@ -947,13 +945,13 @@ const MUSICA_DATA = {
     },
     {
      "sector": "Sector público no cultural",
-     "exp": 4,
-     "grad": 4,
+     "exp": 3,
+     "grad": 3,
      "empleadores": [],
      "otros_empleadores": {
-      "organizaciones": 4,
-      "exp": 4,
-      "grad": 4
+      "organizaciones": 3,
+      "exp": 3,
+      "grad": 3
      },
      "sin_organizacion": null
     },
@@ -1009,13 +1007,18 @@ const MUSICA_DATA = {
    "items": [
     {
      "sector": "Educación",
-     "exp": 51,
-     "grad": 38,
+     "exp": 56,
+     "grad": 40,
      "empleadores": [
       {
        "nombre": "Instituto Musical Diego Echavarría",
        "exp": 10,
        "grad": 6
+      },
+      {
+       "nombre": "Corporación Cantoalegre",
+       "exp": 5,
+       "grad": 3
       },
       {
        "nombre": "Fundación Universidad de Antioquia",
@@ -1065,8 +1068,8 @@ const MUSICA_DATA = {
     },
     {
      "sector": "Gestión y política cultural (pública)",
-     "exp": 25,
-     "grad": 17,
+     "exp": 26,
+     "grad": 18,
      "empleadores": [
       {
        "nombre": "Municipio de El Santuario",
@@ -1080,9 +1083,9 @@ const MUSICA_DATA = {
       }
      ],
      "otros_empleadores": {
-      "organizaciones": 18,
-      "exp": 21,
-      "grad": 15
+      "organizaciones": 19,
+      "exp": 22,
+      "grad": 16
      },
      "sin_organizacion": null
     },
@@ -1116,15 +1119,9 @@ const MUSICA_DATA = {
     },
     {
      "sector": "Industria musical y de entretenimiento",
-     "exp": 16,
-     "grad": 11,
-     "empleadores": [
-      {
-       "nombre": "Corporación Cantoalegre",
-       "exp": 5,
-       "grad": 3
-      }
-     ],
+     "exp": 11,
+     "grad": 8,
+     "empleadores": [],
      "otros_empleadores": {
       "organizaciones": 6,
       "exp": 7,
@@ -1137,13 +1134,13 @@ const MUSICA_DATA = {
     },
     {
      "sector": "Sector público no cultural",
-     "exp": 4,
-     "grad": 4,
+     "exp": 3,
+     "grad": 3,
      "empleadores": [],
      "otros_empleadores": {
-      "organizaciones": 4,
-      "exp": 4,
-      "grad": 4
+      "organizaciones": 3,
+      "exp": 3,
+      "grad": 3
      },
      "sin_organizacion": null
     },
@@ -1358,14 +1355,89 @@ const MUSICA_DATA = {
      "grad": 17,
      "cargos": [
       {
-       "cargo": "Otra ocupación no musical",
-       "exp": 13,
-       "grad": 13
+       "cargo": "Docente de inglés",
+       "exp": 2,
+       "grad": 1
       },
       {
-       "cargo": "Docente de idiomas u otras áreas",
-       "exp": 5,
-       "grad": 4
+       "cargo": "Administración",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Apoyo a bienestar institucional",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Apoyo a extensión y proyección institucional",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Apoyo a programas de adulto mayor",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Apoyo en comunicaciones",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Apoyo en innovación educativa",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Apoyo en programas de infancia y juventud",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Auxiliar de recursos humanos",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Desarrollador de software backend",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Diseño de proyectos de innovación",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Docente de ciencias jurídicas",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Docente de idiomas",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Docente de italiano",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Promoción de derechos de las mujeres",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Servicio de habitaciones en hotel (housekeeping)",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Venta de obras patrimoniales a una biblioteca",
+       "exp": 1,
+       "grad": 1
       }
      ],
      "otros_cargos": null,
@@ -1494,12 +1566,14 @@ const MUSICA_DATA = {
      "grupo": "no_musical",
      "exp": 1,
      "grad": 1,
-     "cargos": [],
-     "otros_cargos": {
-      "cargos": 1,
-      "exp": 1,
-      "grad": 1
-     },
+     "cargos": [
+      {
+       "cargo": "Apoyo a bienestar institucional",
+       "exp": 1,
+       "grad": 1
+      }
+     ],
+     "otros_cargos": null,
      "sin_cargo": null
     },
     {
@@ -1634,14 +1708,29 @@ const MUSICA_DATA = {
      "grad": 5,
      "cargos": [
       {
-       "cargo": "Docente de idiomas u otras áreas",
-       "exp": 4,
-       "grad": 3
+       "cargo": "Docente de inglés",
+       "exp": 2,
+       "grad": 1
       },
       {
-       "cargo": "Otra ocupación no musical",
-       "exp": 2,
-       "grad": 2
+       "cargo": "Desarrollador de software backend",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Docente de ciencias jurídicas",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Docente de italiano",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Venta de obras patrimoniales a una biblioteca",
+       "exp": 1,
+       "grad": 1
       }
      ],
      "otros_cargos": null,
@@ -1791,9 +1880,24 @@ const MUSICA_DATA = {
      "grad": 4,
      "cargos": [
       {
-       "cargo": "Otra ocupación no musical",
-       "exp": 4,
-       "grad": 4
+       "cargo": "Administración",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Apoyo en innovación educativa",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Diseño de proyectos de innovación",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Promoción de derechos de las mujeres",
+       "exp": 1,
+       "grad": 1
       }
      ],
      "otros_cargos": null,
@@ -1938,16 +2042,42 @@ const MUSICA_DATA = {
      "grad": 7,
      "cargos": [
       {
-       "cargo": "Otra ocupación no musical",
-       "exp": 6,
-       "grad": 6
+       "cargo": "Apoyo a extensión y proyección institucional",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Apoyo a programas de adulto mayor",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Apoyo en comunicaciones",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Apoyo en programas de infancia y juventud",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Auxiliar de recursos humanos",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Docente de idiomas",
+       "exp": 1,
+       "grad": 1
+      },
+      {
+       "cargo": "Servicio de habitaciones en hotel (housekeeping)",
+       "exp": 1,
+       "grad": 1
       }
      ],
-     "otros_cargos": {
-      "cargos": 1,
-      "exp": 1,
-      "grad": 1
-     },
+     "otros_cargos": null,
      "sin_cargo": null
     },
     {

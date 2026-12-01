@@ -1,48 +1,80 @@
-// Sectores de empleo + lista de empleadores a un lado. Lee MUSICA_DATA (datos/musica_datos.js).
+// Barras de graduados y experiencias por sector + lista de empleadores a un lado. Lee MUSICA_DATA (datos/musica_datos.js).
 (function () {
   "use strict";
   const D = MUSICA_DATA, $ = (id) => document.getElementById(id);
-  const estado = { coh: "todas", unidad: "exp", nd: false, sel: null, orden: "desc" };
-  const UNIDADES = [{ id: "exp", label: "Experiencias" }, { id: "grad", label: "Graduados" }];
-  const NOMBRE_UNIDAD = { exp: "experiencias", grad: "graduados" };
+  const estado = { coh: "todas", unidad: "grad", nd: true, sel: null, orden: "desc" };
+  const UNIDADES = [{ id: "grad", label: "Graduados" }, { id: "exp", label: "Experiencias" }];
+  const SERIES = [{ id: "grad", color: "#f79646" }, { id: "exp", color: "#4bacc6" }];
   const pl = (n, uno, varios) => `${TM.fmt(n)} ${n === 1 ? uno : varios}`;
   const sector = (id) => D.sectores.find((s) => s.id === id);
 
   function vista() {
     const v = D.sector_datos[estado.coh];
     const items = v.items.filter((i) => estado.nd || i.sector !== "No determinado");
-    return { total: v.total, items: items.slice().sort((a, b) => b[estado.unidad] - a[estado.unidad]) };
+    return { total: v.total, items: items.slice().sort((a, b) => b.grad - a.grad || b.exp - a.exp) };
+  }
+
+  function lineas(texto, max) {
+    const out = [];
+    texto.split(" ").forEach((p) => {
+      const u = out[out.length - 1];
+      if (u && (u + " " + p).length <= max) out[out.length - 1] = u + " " + p;
+      else out.push(p);
+    });
+    return out;
+  }
+
+  function grafico(v) {
+    const caja = $("grafico");
+    caja.innerHTML = "";
+    const W = 820, H = 420, M = { izq: 58, der: 8, sup: 22, inf: 78 };
+    const ancho = W - M.izq - M.der, alto = H - M.sup - M.inf;
+    const max = Math.max(1, ...v.items.map((i) => Math.max(i.exp, i.grad)));
+    const paso = [1, 2, 5, 10, 20, 25, 50, 100, 200].find((p) => max / p <= 7) || 500;
+    const tope = Math.ceil((max * 1.04) / paso) * paso;
+    const y = (n) => M.sup + alto - (n / tope) * alto;
+    const svg = TM.svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": "Graduados y experiencias por sector" }, caja);
+    for (let n = 0; n <= tope; n += paso) {
+      TM.svg("line", { x1: M.izq, x2: W - M.der, y1: y(n), y2: y(n), stroke: "var(--borde)" }, svg);
+      TM.svg("text", { x: M.izq - 8, y: y(n) + 4, class: "eje", "text-anchor": "end" }, svg).textContent = TM.fmt(n);
+    }
+    TM.svg("text", { class: "eje-titulo", "text-anchor": "middle", transform: `translate(14 ${M.sup + alto / 2}) rotate(-90)` }, svg).textContent = "Número (personas / experiencias)";
+    TM.svg("text", { class: "eje-titulo", "text-anchor": "middle", x: M.izq + ancho / 2, y: H - 6 }, svg).textContent = "Sectores económicos";
+    const banda = ancho / v.items.length, barra = Math.min(34, banda * 0.32), hueco = 6;
+    v.items.forEach((it, k) => {
+      const x0 = M.izq + k * banda, centro = x0 + banda / 2;
+      const g = TM.svg("g", {
+        class: "grupo-barra" + (it.sector === estado.sel ? " sel" : ""), tabindex: 0, role: "button", "aria-pressed": String(it.sector === estado.sel),
+        "aria-label": `${it.sector}: ${it.grad} graduados, ${it.exp} experiencias`,
+      }, svg);
+      TM.svg("rect", { class: "fondo", x: x0 + 2, y: M.sup, width: banda - 4, height: H - M.sup - 24, rx: 8 }, g);
+      SERIES.forEach((s, j) => {
+        const x = centro + (j === 0 ? -barra - hueco / 2 : hueco / 2);
+        TM.svg("rect", { x, y: y(it[s.id]), width: barra, height: M.sup + alto - y(it[s.id]), fill: s.color }, g);
+        TM.svg("text", { class: "valor", x: x + barra / 2, y: y(it[s.id]) - 6 }, g).textContent = TM.fmt(it[s.id]);
+      });
+      lineas(it.sector, 17).forEach((linea, n) => {
+        TM.svg("text", { class: "eje", x: centro, y: M.sup + alto + 18 + n * 14, "text-anchor": "middle" }, g).textContent = linea;
+      });
+      const elegir = () => { estado.sel = it.sector; TM.ocultarTip(); dibujar(); };
+      g.addEventListener("click", elegir);
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegir(); } });
+      g.addEventListener("mousemove", (e) => TM.mostrarTip(`<strong>${TM.esc(it.sector)}</strong><br>${TM.fmt(it.grad)} graduados · ${TM.fmt(it.exp)} experiencias`, e));
+      g.addEventListener("mouseleave", TM.ocultarTip);
+    });
   }
 
   function dibujar() {
     const v = vista();
-    const u = estado.unidad;
     if (!v.items.some((i) => i.sector === estado.sel)) estado.sel = v.items.length ? v.items[0].sector : null;
-
     $("res-exp").textContent = TM.fmt(v.total.exp);
     $("res-grad").textContent = TM.fmt(v.total.grad);
     $("res-coh").textContent = D.cohortes.find((c) => c.id === estado.coh).label;
     TM.chips($("ctrl-cohorte"), D.cohortes, estado.coh, (id) => { estado.coh = id; dibujar(); });
     TM.chips($("ctrl-unidad"), UNIDADES, estado.unidad, (id) => { estado.unidad = id; dibujar(); });
     $("chk-nd").checked = estado.nd;
-
-    const suma = v.items.reduce((s, i) => s + i[u], 0);
-    $("sub-sectores").textContent = `Porcentaje de ${NOMBRE_UNIDAD[u]} por sector${u === "grad" ? " (una persona cuenta en cada sector donde trabajó)" : ""}.`;
-    const caja = $("donut");
-    caja.innerHTML = "";
-    const items = v.items.map((i) => ({ id: i.sector, valor: i[u], color: TM.color(sector(i.sector)), etiqueta: i.sector }));
-    TM.donut(caja, items, {
-      tam: 300, interior: 0.58, seleccionado: estado.sel, centro: [TM.fmt(suma), u === "exp" ? "experiencias" : "registros de graduado"], aria: "Sectores de empleo",
-      alClic: (id) => { estado.sel = id; dibujar(); },
-      tip: (it, tot) => { const x = v.items.find((i) => i.sector === it.id); return `<strong>${TM.esc(it.etiqueta)}</strong><br>${TM.fmt(x.exp)} experiencias · ${TM.fmt(x.grad)} graduados<br>${TM.pct(it.valor, tot)} de la vista`; },
-    });
-    const ley = TM.el("ul", { className: "leyenda" }, caja);
-    v.items.forEach((i) => {
-      const li = TM.el("li", {}, ley);
-      const b = TM.el("button", { type: "button", className: i.sector === estado.sel ? "sel" : "" }, li);
-      b.innerHTML = `<span class="punto" style="background:${TM.color(sector(i.sector))}"></span><span>${TM.esc(i.sector)}</span><span class="val">${TM.fmt(i[u])} · ${TM.pct(i[u], suma)}</span>`;
-      b.addEventListener("click", () => { estado.sel = i.sector; dibujar(); });
-    });
+    $("sub-sectores").textContent = "Graduados (personas distintas) y experiencias por sector.";
+    grafico(v);
     panel(v);
   }
 
