@@ -253,11 +253,12 @@ def cuenta(df):
     return {"exp": int(len(df)), "grad": int(df.graduate_id.nunique())}
 
 
-def empleadores(df):
+def empleadores(df, con_sector=False):
     con = df[df.org_norm.notna()]
+    modal = con.groupby("org_norm").sector.agg(lambda s: s.value_counts().index[0])   # sector más frecuente de cada organización
     t = con.groupby("org_norm").agg(exp=("experience_id", "size"), grad=("graduate_id", "nunique")).reset_index()
     vis_ = t[t.grad >= K].sort_values(["grad", "exp", "org_norm"], ascending=[False, False, True])
-    res = [{"nombre": NOMBRE_ORG[r.org_norm], "exp": int(r.exp), "grad": int(r.grad)} for r in vis_.itertuples()]
+    res = [{"nombre": NOMBRE_ORG[r.org_norm], "exp": int(r.exp), "grad": int(r.grad), **({"sector": modal[r.org_norm]} if con_sector else {})} for r in vis_.itertuples()]
     resto = con[~con.org_norm.isin(vis_.org_norm)]
     return res, {"organizaciones": int(resto.org_norm.nunique()), **cuenta(resto)} if len(resto) else None, cuenta(df[df.org_norm.isna()]) if df.org_norm.isna().any() else None
 
@@ -272,7 +273,8 @@ for cid, _ in COHORTES:
             continue
         emp, otros, sin = empleadores(x)
         items.append({"sector": s, **cuenta(x), "empleadores": emp, "otros_empleadores": otros, "sin_organizacion": sin})
-    sector_datos[cid] = {"total": cuenta(v), "items": items}
+    emp_g, otros_g, sin_g = empleadores(v, con_sector=True)
+    sector_datos[cid] = {"total": cuenta(v), "items": items, "general": {**cuenta(v), "empleadores": emp_g, "otros_empleadores": otros_g, "sin_organizacion": sin_g}}
     gi = []
     for g, _, _, _ in GRUPOS:
         x = v[v.grupo == g]

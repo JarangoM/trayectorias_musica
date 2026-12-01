@@ -1,6 +1,6 @@
 // Generado por _build_data.py — datos agregados; no editar a mano.
 const MUSICA_DATA = {
- "generado": "2026-12-01T12:31:00",
+ "generado": "2026-12-01T15:00:07",
  "programa": "Música · Universidad EAFIT",
  "universo": {
   "experiencias": 696,
@@ -468,7 +468,322 @@ const MUSICA_DATA = {
       "grad": 29
      }
     }
-   ]
+   ],
+   "general": {
+    "exp": 696,
+    "grad": 286,
+    "empleadores": [
+     {
+      "nombre": "Universidad EAFIT",
+      "exp": 75,
+      "grad": 46,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Orquesta Sinfónica EAFIT",
+      "exp": 32,
+      "grad": 27,
+      "sector": "Orquestas y agrupaciones"
+     },
+     {
+      "nombre": "Instituto Musical Diego Echavarría",
+      "exp": 36,
+      "grad": 18,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Fundación Universidad de Antioquia",
+      "exp": 22,
+      "grad": 17,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "ITM (Instituto Tecnológico Metropolitano)",
+      "exp": 13,
+      "grad": 11,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Orquesta Filarmónica de Bogotá",
+      "exp": 9,
+      "grad": 9,
+      "sector": "Orquestas y agrupaciones"
+     },
+     {
+      "nombre": "Orquesta Filarmónica de Medellín",
+      "exp": 9,
+      "grad": 9,
+      "sector": "Orquestas y agrupaciones"
+     },
+     {
+      "nombre": "Universidad de Antioquia",
+      "exp": 10,
+      "grad": 8,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Red de Músicas de Medellín",
+      "exp": 6,
+      "grad": 6,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Institución Universitaria Salazar y Herrera",
+      "exp": 10,
+      "grad": 5,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Corporación Educativa Colombo Británico",
+      "exp": 5,
+      "grad": 5,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Corporación Cantoalegre",
+      "exp": 6,
+      "grad": 4,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Colegio Montessori",
+      "exp": 5,
+      "grad": 4,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Caja de Compensación Familiar de Antioquia Comfama",
+      "exp": 4,
+      "grad": 4,
+      "sector": "Otros sectores"
+     },
+     {
+      "nombre": "Compañía de Jesús",
+      "exp": 4,
+      "grad": 4,
+      "sector": "Otros sectores"
+     },
+     {
+      "nombre": "Corporación Colegio Cumbres",
+      "exp": 4,
+      "grad": 4,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Escuela Superior Tecnológica de Artes Débora Arang",
+      "exp": 4,
+      "grad": 4,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Municipio de El Santuario",
+      "exp": 4,
+      "grad": 4,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Municipio de Pereira",
+      "exp": 4,
+      "grad": 4,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Municipio de Guarne",
+      "exp": 7,
+      "grad": 3,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Corporación Colegio Alemán",
+      "exp": 4,
+      "grad": 3,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Corporación Universitaria Adventista",
+      "exp": 4,
+      "grad": 3,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Colegio Gimnasio Vermont Medellín S.A.S.",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Fundación Incolmotos Yamaha",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Fundación Nacional Batuta",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Institución Universitaria Pascual Bravo Comprador",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Municipio de Bello",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Municipio de Granada",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Redcol Holding S.A.S.",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Teleperformance Colombia S.A.S.",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Otros sectores"
+     },
+     {
+      "nombre": "Universidad Pontificia Bolivariana",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Instituto Departamental de Bellas Artes",
+      "exp": 3,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Municipio de Sabaneta",
+      "exp": 3,
+      "grad": 2,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Banda Sinfónica Nacional de Colombia",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Orquestas y agrupaciones"
+     },
+     {
+      "nombre": "Colegio Colombo Británico de Envigado",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Corporación Comun y Corriente",
+      "exp": 2,
+      "grad": 2,
+      "sector": "No determinado"
+     },
+     {
+      "nombre": "Corporación para la Educación Cope-g los Pinares",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Fundación Iberacademy",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Orquestas y agrupaciones"
+     },
+     {
+      "nombre": "Institución Universitaria Colegio Mayor de Antioquia",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Instituto de Cultura y Patrimonio de Antioquia",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Longy School of Music of Bard College",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Municipio de Copacabana",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Municipio de Entrerríos",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Municipio de Envigado",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Municipio de La Ceja",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Municipio de Medellín",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Sistemas de Colombia S.A.S.",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Otros sectores"
+     },
+     {
+      "nombre": "Smartempo Latam S.A.S.",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Otros sectores"
+     },
+     {
+      "nombre": "Tecnológico de Artes Débora Arango Institución Redefinida",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Tempotrabajamos S.A.S.",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Otros sectores"
+     }
+    ],
+    "otros_empleadores": {
+     "organizaciones": 275,
+     "exp": 286,
+     "grad": 155
+    },
+    "sin_organizacion": {
+     "exp": 66,
+     "grad": 46
+    }
+   }
   },
   "2002-2009": {
    "total": {
@@ -601,7 +916,64 @@ const MUSICA_DATA = {
       "grad": 2
      }
     }
-   ]
+   ],
+   "general": {
+    "exp": 151,
+    "grad": 48,
+    "empleadores": [
+     {
+      "nombre": "Universidad EAFIT",
+      "exp": 29,
+      "grad": 16,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Orquesta Sinfónica EAFIT",
+      "exp": 7,
+      "grad": 7,
+      "sector": "Orquestas y agrupaciones"
+     },
+     {
+      "nombre": "Instituto Musical Diego Echavarría",
+      "exp": 13,
+      "grad": 5,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "ITM (Instituto Tecnológico Metropolitano)",
+      "exp": 7,
+      "grad": 5,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Corporación Comun y Corriente",
+      "exp": 2,
+      "grad": 2,
+      "sector": "No determinado"
+     },
+     {
+      "nombre": "Orquesta Filarmónica de Bogotá",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Orquestas y agrupaciones"
+     },
+     {
+      "nombre": "Universidad de Antioquia",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     }
+    ],
+    "otros_empleadores": {
+     "organizaciones": 78,
+     "exp": 82,
+     "grad": 34
+    },
+    "sin_organizacion": {
+     "exp": 7,
+     "grad": 5
+    }
+   }
   },
   "2010-2014": {
    "total": {
@@ -760,7 +1132,88 @@ const MUSICA_DATA = {
       "grad": 5
      }
     }
-   ]
+   ],
+   "general": {
+    "exp": 138,
+    "grad": 59,
+    "empleadores": [
+     {
+      "nombre": "Universidad EAFIT",
+      "exp": 27,
+      "grad": 19,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Orquesta Sinfónica EAFIT",
+      "exp": 7,
+      "grad": 5,
+      "sector": "Orquestas y agrupaciones"
+     },
+     {
+      "nombre": "Orquesta Filarmónica de Bogotá",
+      "exp": 4,
+      "grad": 4,
+      "sector": "Orquestas y agrupaciones"
+     },
+     {
+      "nombre": "Colegio Montessori",
+      "exp": 4,
+      "grad": 3,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Fundación Universidad de Antioquia",
+      "exp": 4,
+      "grad": 3,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Universidad de Antioquia",
+      "exp": 4,
+      "grad": 3,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "ITM (Instituto Tecnológico Metropolitano)",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Municipio de Pereira",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Institución Universitaria Pascual Bravo Comprador",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Red de Músicas de Medellín",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Smartempo Latam S.A.S.",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Otros sectores"
+     }
+    ],
+    "otros_empleadores": {
+     "organizaciones": 64,
+     "exp": 66,
+     "grad": 37
+    },
+    "sin_organizacion": {
+     "exp": 10,
+     "grad": 9
+    }
+   }
   },
   "2015-2019": {
    "total": {
@@ -997,7 +1450,178 @@ const MUSICA_DATA = {
       "grad": 13
      }
     }
-   ]
+   ],
+   "general": {
+    "exp": 237,
+    "grad": 90,
+    "empleadores": [
+     {
+      "nombre": "Fundación Universidad de Antioquia",
+      "exp": 12,
+      "grad": 10,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Universidad EAFIT",
+      "exp": 17,
+      "grad": 9,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Orquesta Sinfónica EAFIT",
+      "exp": 12,
+      "grad": 9,
+      "sector": "Orquestas y agrupaciones"
+     },
+     {
+      "nombre": "Instituto Musical Diego Echavarría",
+      "exp": 12,
+      "grad": 6,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Institución Universitaria Salazar y Herrera",
+      "exp": 9,
+      "grad": 4,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Orquesta Filarmónica de Medellín",
+      "exp": 4,
+      "grad": 4,
+      "sector": "Orquestas y agrupaciones"
+     },
+     {
+      "nombre": "Municipio de Guarne",
+      "exp": 7,
+      "grad": 3,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Caja de Compensación Familiar de Antioquia Comfama",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Otros sectores"
+     },
+     {
+      "nombre": "Compañía de Jesús",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Otros sectores"
+     },
+     {
+      "nombre": "Corporación Educativa Colombo Británico",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Municipio de Bello",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Orquesta Filarmónica de Bogotá",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Orquestas y agrupaciones"
+     },
+     {
+      "nombre": "Red de Músicas de Medellín",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Corporación Colegio Alemán",
+      "exp": 3,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Instituto Departamental de Bellas Artes",
+      "exp": 3,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Banda Sinfónica Nacional de Colombia",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Orquestas y agrupaciones"
+     },
+     {
+      "nombre": "Colegio Gimnasio Vermont Medellín S.A.S.",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Corporación Colegio Cumbres",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Corporación para la Educación Cope-g los Pinares",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Fundación Incolmotos Yamaha",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "ITM (Instituto Tecnológico Metropolitano)",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Municipio de El Santuario",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Municipio de Envigado",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Redcol Holding S.A.S.",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Tempotrabajamos S.A.S.",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Otros sectores"
+     },
+     {
+      "nombre": "Universidad de Antioquia",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     }
+    ],
+    "otros_empleadores": {
+     "organizaciones": 90,
+     "exp": 92,
+     "grad": 50
+    },
+    "sin_organizacion": {
+     "exp": 26,
+     "grad": 18
+    }
+   }
   },
   "2020-2026": {
    "total": {
@@ -1180,7 +1804,112 @@ const MUSICA_DATA = {
       "grad": 9
      }
     }
-   ]
+   ],
+   "general": {
+    "exp": 170,
+    "grad": 89,
+    "empleadores": [
+     {
+      "nombre": "Instituto Musical Diego Echavarría",
+      "exp": 10,
+      "grad": 6,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Orquesta Sinfónica EAFIT",
+      "exp": 6,
+      "grad": 6,
+      "sector": "Orquestas y agrupaciones"
+     },
+     {
+      "nombre": "Corporación Cantoalegre",
+      "exp": 5,
+      "grad": 3,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Fundación Universidad de Antioquia",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Orquesta Filarmónica de Medellín",
+      "exp": 3,
+      "grad": 3,
+      "sector": "Orquestas y agrupaciones"
+     },
+     {
+      "nombre": "Corporación Educativa Colombo Británico",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Fundación Iberacademy",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Orquestas y agrupaciones"
+     },
+     {
+      "nombre": "Fundación Nacional Batuta",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Institución Universitaria Colegio Mayor de Antioquia",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Longy School of Music of Bard College",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Municipio de El Santuario",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Municipio de Granada",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Gestión y política cultural (pública)"
+     },
+     {
+      "nombre": "Teleperformance Colombia S.A.S.",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Otros sectores"
+     },
+     {
+      "nombre": "Universidad EAFIT",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     },
+     {
+      "nombre": "Universidad Pontificia Bolivariana",
+      "exp": 2,
+      "grad": 2,
+      "sector": "Educación"
+     }
+    ],
+    "otros_empleadores": {
+     "organizaciones": 92,
+     "exp": 100,
+     "grad": 60
+    },
+    "sin_organizacion": {
+     "exp": 23,
+     "grad": 14
+    }
+   }
   }
  },
  "cargo_datos": {

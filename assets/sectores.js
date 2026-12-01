@@ -2,7 +2,8 @@
 (function () {
   "use strict";
   const D = MUSICA_DATA, $ = (id) => document.getElementById(id);
-  const estado = { coh: "todas", unidad: "grad", nd: true, sel: null, orden: "desc" };
+  const estado = { coh: "todas", unidad: "grad", nd: true, sel: null, orden: "desc", todos: false };
+  const TOP = 15;
   const UNIDADES = [{ id: "grad", label: "Graduados" }, { id: "exp", label: "Experiencias" }];
   const SERIES = [{ id: "grad", color: "#f79646" }, { id: "exp", color: "#4bacc6" }];
   const pl = (n, uno, varios) => `${TM.fmt(n)} ${n === 1 ? uno : varios}`;
@@ -56,7 +57,7 @@
       lineas(it.sector, 17).forEach((linea, n) => {
         TM.svg("text", { class: "eje", x: centro, y: M.sup + alto + 18 + n * 14, "text-anchor": "middle" }, g).textContent = linea;
       });
-      const elegir = () => { estado.sel = it.sector; TM.ocultarTip(); dibujar(); };
+      const elegir = () => { estado.sel = estado.sel === it.sector ? null : it.sector; estado.todos = false; TM.ocultarTip(); dibujar(); };
       g.addEventListener("click", elegir);
       g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegir(); } });
       g.addEventListener("mousemove", (e) => TM.mostrarTip(`<strong>${TM.esc(it.sector)}</strong><br>${TM.fmt(it.grad)} graduados · ${TM.fmt(it.exp)} experiencias`, e));
@@ -66,7 +67,7 @@
 
   function dibujar() {
     const v = vista();
-    if (!v.items.some((i) => i.sector === estado.sel)) estado.sel = v.items.length ? v.items[0].sector : null;
+    if (estado.sel && !v.items.some((i) => i.sector === estado.sel)) estado.sel = null;   // sin sector elegido: top general
     $("res-exp").textContent = TM.fmt(v.total.exp);
     $("res-grad").textContent = TM.fmt(v.total.grad);
     $("res-coh").textContent = D.cohortes.find((c) => c.id === estado.coh).label;
@@ -81,23 +82,35 @@
   function panel(v) {
     const cont = $("empleadores");
     cont.innerHTML = "";
-    const it = v.items.find((i) => i.sector === estado.sel);
-    if (!it) { $("t-emp").textContent = "Sin datos"; $("emp-sub").textContent = ""; $("emp-nota").textContent = ""; return; }
-    const u = estado.unidad, col = TM.color(sector(it.sector));
+    const general = !estado.sel;
+    const it = general ? D.sector_datos[estado.coh].general : v.items.find((i) => i.sector === estado.sel);
+    const u = estado.unidad, col = general ? "var(--acento)" : TM.color(sector(it.sector));
     $("emp-punto").style.background = col;
-    $("t-emp").textContent = `Empleadores — ${it.sector}`;
+    $("btn-general").hidden = general;
+    $("t-emp").textContent = general ? "Top empleadores — todos los sectores" : `Empleadores — ${it.sector}`;
     $("emp-sub").textContent = `${TM.fmt(it.exp)} experiencias · ${TM.fmt(it.grad)} graduados. Organizaciones con 2 o más graduados.`;
-    if (!it.empleadores.length) cont.innerHTML = '<div class="vacio">Ninguna organización de este sector vincula a 2 o más graduados en esta vista.</div>';
-    const filas = TM.ordenar(it.empleadores, estado.orden, (e) => e[u], (e) => e.nombre).map((e) => ({
-      nombre: e.nombre, valor: e[u], tip: `<strong>${TM.esc(e.nombre)}</strong><br>${TM.fmt(e.exp)} experiencias · ${TM.fmt(e.grad)} graduados`,
+    if (!it.empleadores.length) cont.innerHTML = '<div class="vacio">Ninguna organización vincula a 2 o más graduados en esta vista.</div>';
+    let lista = TM.ordenar(it.empleadores, estado.orden, (e) => e[u], (e) => e.nombre);
+    const recortar = general && !estado.todos && lista.length > TOP;
+    const total = lista.length;
+    if (recortar) lista = TM.ordenar(it.empleadores, "desc", (e) => e[u], (e) => e.nombre).slice(0, TOP);
+    const filas = lista.map((e) => ({
+      nombre: e.nombre, valor: e[u], color: general ? TM.color(sector(e.sector)) : undefined,
+      tip: `<strong>${TM.esc(e.nombre)}</strong><br>${TM.fmt(e.exp)} experiencias · ${TM.fmt(e.grad)} graduados${e.sector ? "<br>Sector principal: " + TM.esc(e.sector) : ""}`,
     }));
     TM.barras(cont, filas, col);
+    const b = $("btn-todos");
+    b.hidden = !(general && total > TOP);
+    b.textContent = estado.todos ? `Ver solo el top ${TOP}` : `Ver los ${total} empleadores`;
     const notas = [];
+    if (general) notas.push("El color de cada barra indica el sector principal de la organización.");
     if (it.otros_empleadores) notas.push(`Otros empleadores: ${pl(it.otros_empleadores.organizaciones, "organización", "organizaciones")} con un solo graduado (${pl(it.otros_empleadores.exp, "experiencia", "experiencias")}).`);
     if (it.sin_organizacion) notas.push(`Sin organización identificable (independientes, personas naturales o no especificada): ${pl(it.sin_organizacion.exp, "experiencia", "experiencias")}.`);
     $("emp-nota").textContent = notas.join(" ");
   }
 
+  $("btn-general").addEventListener("click", () => { estado.sel = null; estado.todos = false; dibujar(); });
+  $("btn-todos").addEventListener("click", () => { estado.todos = !estado.todos; dibujar(); });
   $("chk-nd").addEventListener("change", (e) => { estado.nd = e.target.checked; dibujar(); });
   $("orden").addEventListener("change", (e) => { estado.orden = e.target.value; dibujar(); });
   TM.redibujar = dibujar;

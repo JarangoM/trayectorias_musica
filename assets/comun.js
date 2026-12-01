@@ -97,7 +97,7 @@
       const pista = TM.el("div", { className: "pista" }, fila);
       const r = TM.el("div", { className: "relleno" }, pista);
       r.style.width = (100 * f.valor) / max + "%";
-      r.style.background = color;
+      r.style.background = f.color || color;
       TM.el("div", { className: "num", textContent: TM.fmt(f.valor) }, fila);
       fila.addEventListener("mousemove", (e) => TM.mostrarTip(f.tip, e));
       fila.addEventListener("mouseleave", TM.ocultarTip);

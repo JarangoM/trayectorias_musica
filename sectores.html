@@ -10,7 +10,7 @@
 <header class="cab">
   <div class="migas"><a href="index.html">← Trayectorias de graduados de Música</a></div>
   <h1>Sectores en los que trabajan los graduados</h1>
-  <div class="subtitulo">Graduados y experiencias laborales por sector del empleador. Haz clic en un sector del gráfico para ver, a un lado, las organizaciones que más graduados vinculan.</div>
+  <div class="subtitulo">Graduados y experiencias laborales por sector del empleador. A un lado se muestra el top de empleadores en general; haz clic en la barra de un sector para ver sus empleadores (otro clic vuelve al top general).</div>
   <div class="resumen"><strong id="res-exp"></strong> experiencias · <strong id="res-grad"></strong> graduados · cohorte: <strong id="res-coh"></strong></div>
   <div class="controles">
     <div class="grupo-ctrl"><span class="rotulo">Cohorte de grado</span><span id="ctrl-cohorte" class="grupo-ctrl"></span></div>
@@ -33,12 +33,13 @@
           <div class="titulo-panel"><span class="punto" id="emp-punto"></span><span id="t-emp"></span></div>
           <div class="sub" id="emp-sub"></div>
         </div>
-        <div class="grupo-ctrl"><label for="orden" class="rotulo">Ordenar</label>
+        <div class="grupo-ctrl"><button type="button" class="chip" id="btn-general" hidden>← Top general</button><label for="orden" class="rotulo">Ordenar</label>
           <select id="orden"><option value="desc">Mayor a menor</option><option value="asc">Menor a mayor</option><option value="alfa">Alfabético</option></select>
         </div>
       </div>
       <div class="lista-scroll" id="empleadores"></div>
       <div class="nota" id="emp-nota"></div>
+      <div class="grupo-ctrl" style="margin-top:10px"><button type="button" class="chip" id="btn-todos" hidden></button></div>
     </section>
   </div>
 </main>
