@@ -301,6 +301,76 @@ for cid, _ in COHORTES:
                "sin_cargo": cuenta(v[v.cargo.isna() & (v.grupo != "no_determinado")]) if (v.cargo.isna() & (v.grupo != "no_determinado")).any() else None}
     cargo_datos[cid] = {"total": cuenta(v), "items": gi, "general": general}
 
+# ------------------------------------------------------------------ caracterización general (solo agregados)
+# El género viene del listado administrativo de la universidad (BD_Graduados); se une por documento con el crosswalk PRIVADO y solo salen conteos.
+ap_ = Path(args.base).resolve().parent
+LISTADO = ap_ / "02_graduados.xlsx"
+GEN = ap_.parent / "data" / "Graduados de Música.xlsx"
+CROSS = ap_ / "privado" / "crosswalk.csv"
+INTERVALOS = [("2002-2 a 2008-1", 20081), ("2008-2 a 2013-2", 20132), ("2014-1 a 2019-2", 20192), ("2020-1 a 2021-2", 20212), ("2022-1 a 2026-2", 99999)]
+
+
+def intervalo(sem):
+    y, t = str(sem).split("-")[:2]
+    k = int(y) * 10 + int(t)
+    return next(n for n, tope in INTERVALOS if k <= tope)
+
+
+def sin_expo(x):
+    return {"hombres": int((x == "M").sum()), "mujeres": int((x == "F").sum()), "sin_dato": int((~x.isin(["M", "F"])).sum())}
+
+
+lis = pd.read_excel(LISTADO, dtype=str).fillna("")
+bd = pd.read_excel(GEN, sheet_name="BD_Graduados", dtype=str).fillna("")
+cw = pd.read_csv(CROSS, dtype=str)
+bd["doc"] = bd["Doc ID"].str.strip()
+g = lis[["graduate_id", "graduation_year"]].merge(cw[["graduate_id", "doc_id"]], on="graduate_id", how="left").merge(
+    bd[["doc", "Género", "semestre_graduacion"]].drop_duplicates("doc"), left_on="doc_id", right_on="doc", how="left")
+g["Género"] = g["Género"].fillna("")
+g["sem"] = g.semestre_graduacion.fillna("")
+g.loc[g["sem"] == "", "sem"] = g.graduation_year + "-2"          # sin semestre: se ubica por año (no afecta los límites de los intervalos salvo 2008 y 2013)
+g["intervalo"] = g["sem"].map(intervalo)
+g["cohorte"] = g.graduation_year.map(cohorte)
+g["con_exp"] = g.graduate_id.isin(set(m.graduate_id))
+cual = lambda x: ("mujeres" if x == "F" else "hombres" if x == "M" else "sin_dato")
+
+
+def resumen_g(x):
+    t = len(x)
+    return {"graduados": t, **sin_expo(x["Género"]), "con_experiencia": int(x.con_exp.sum()),
+            "con_exp_hombres": int((x.con_exp & (x["Género"] == "M")).sum()), "con_exp_mujeres": int((x.con_exp & (x["Género"] == "F")).sum())}
+
+
+def contar(df, col):
+    v = df[col].replace("", "(sin dato)").value_counts()
+    return {k: int(n) for k, n in v.items()}
+
+
+# Grados por intervalo y género, tal como los entrega el equipo desde la base de graduados de la universidad (550 grados; una persona tiene dos grados).
+GRADOS_INT = [("2002-2 a 2008-1", 41, 22), ("2008-2 a 2013-2", 63, 28), ("2014-1 a 2019-2", 109, 77), ("2020-1 a 2021-2", 37, 30), ("2022-1 a 2026-2", 87, 56)]
+CARACT = {"todas": resumen_g(g), "intervalos": [],
+          "grados_intervalos": [{"intervalo": n, "hombres": h, "mujeres": mu, "grados": h + mu} for n, h, mu in GRADOS_INT], "anios": {str(a): int(n) for a, n in g.graduation_year.value_counts().sort_index().items()}}
+for coh, _ in COHORTES[1:]:
+    CARACT[coh] = resumen_g(g[g.cohorte == coh])
+for n, _ in INTERVALOS:
+    CARACT["intervalos"].append({"intervalo": n, **resumen_g(g[g.intervalo == n])})
+# ubicación y vinculación de las experiencias (graduados distintos; regiones/ciudades solo con K o más)
+def vista(coh):
+    return m if coh == "todas" else m[m.cohorte == coh]
+for coh, _ in COHORTES:
+    v = vista(coh)
+    ext = v[(v.country != "") & (v.country != "Colombia")].graduate_id.nunique()
+    col_ = v[v.country == "Colombia"].graduate_id.nunique()
+    vin = v.employment_type.replace("", "(sin dato)").groupby(v.graduate_id).agg(lambda s: set(s))
+    vinc = {}
+    for s in vin:
+        for k in s:
+            vinc[k] = vinc.get(k, 0) + 1
+    ciu = v[v.city != ""].groupby("city").graduate_id.nunique()
+    CARACT[coh]["ubicacion"] = {"colombia": int(col_), "exterior": int(ext), "ciudades": [{"ciudad": c, "graduados": int(n)} for c, n in ciu[ciu >= K].sort_values(ascending=False).head(6).items()]}
+    CARACT[coh]["vinculo"] = {k: n for k, n in sorted(vinc.items(), key=lambda kv: -kv[1])}
+    CARACT[coh]["fuentes"] = {k: int(n) for k, n in v.groupby("source_family").graduate_id.nunique().sort_values(ascending=False).items()}
+
 salida = {
     "generado": time.strftime("%Y-%m-%dT%H:%M:%S"),
     "programa": "Música · Universidad EAFIT",
@@ -311,6 +381,7 @@ salida = {
     "grupos": [{"id": g, "nombre": n, "colorClaro": a, "colorOscuro": b} for g, n, a, b in GRUPOS],
     "sector_datos": sector_datos,
     "cargo_datos": cargo_datos,
+    "caracterizacion": CARACT,
 }
 args.salida.parent.mkdir(parents=True, exist_ok=True)
 args.salida.write_text("// Generado por _build_data.py — datos agregados; no editar a mano.\nconst MUSICA_DATA = " + json.dumps(salida, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")

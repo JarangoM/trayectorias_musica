@@ -76,7 +76,17 @@
     $("chk-nd").checked = estado.nd;
     $("sub-sectores").textContent = "Graduados (personas distintas) y experiencias por sector.";
     grafico(v);
+    notasSectores(v);
     panel(v);
+  }
+
+  // Notas aclaratorias de las categorías que no identifican un sector musical o cultural
+  function notasSectores(v) {
+    const caja = (tit, x, txt) => `<div class="aclaracion"><strong>${tit}</strong> · ${TM.fmt(x.grad)} graduados, ${TM.fmt(x.exp)} experiencias<br>${txt}</div>`;
+    const ot = v.items.find((i) => i.sector === "Otros sectores"), nd = v.items.find((i) => i.sector === "No determinado"), n = [];
+    if (ot) n.push(caja("Nota sobre «Otros sectores»", ot, "Reúne empleadores cuya actividad no es musical ni cultural: por ejemplo, centros de contacto, empresas de empleo temporal, plataformas de formación en línea, editoriales y comunidades religiosas, y también empleadores personas naturales. Casi todo proviene de registros de cotización (PILA), que informan el empleador pero no el cargo; por eso no se sabe qué hacía la persona. Incluye algunas categorías de cotización de Comfama que no identifican a un empleador."));
+    if (nd) n.push(caja("Nota sobre «No determinado»", nd, "Casi por completo son aportes a seguridad social de trabajadores independientes sin empleador reportado: se sabe que hubo actividad, pero no la organización ni el sector. No significa que el trabajo no sea musical." + (estado.nd ? "" : " Esta categoría está oculta del gráfico; actívala con «Incluir No determinado».")));
+    $("notas-sec").innerHTML = n.join("");
   }
 
   function panel(v) {

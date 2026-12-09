@@ -1,6 +1,6 @@
 // Generado por _build_data.py — datos agregados; no editar a mano.
 const MUSICA_DATA = {
- "generado": "2026-12-09T15:17:47",
+ "generado": "2026-12-09T15:59:57",
  "programa": "Música · Universidad EAFIT",
  "universo": {
   "experiencias": 696,
@@ -3199,6 +3199,381 @@ const MUSICA_DATA = {
      "grad": 11
     },
     "sin_cargo": null
+   }
+  }
+ },
+ "caracterizacion": {
+  "todas": {
+   "graduados": 549,
+   "hombres": 337,
+   "mujeres": 211,
+   "sin_dato": 1,
+   "con_experiencia": 286,
+   "con_exp_hombres": 181,
+   "con_exp_mujeres": 104,
+   "ubicacion": {
+    "colombia": 265,
+    "exterior": 34,
+    "ciudades": [
+     {
+      "ciudad": "Medellín",
+      "graduados": 146
+     },
+     {
+      "ciudad": "Bogotá",
+      "graduados": 15
+     },
+     {
+      "ciudad": "Envigado",
+      "graduados": 10
+     },
+     {
+      "ciudad": "El Santuario",
+      "graduados": 6
+     },
+     {
+      "ciudad": "Pereira",
+      "graduados": 4
+     },
+     {
+      "ciudad": "Miami",
+      "graduados": 3
+     }
+    ]
+   },
+   "vinculo": {
+    "empleo_remunerado": 185,
+    "(sin dato)": 64,
+    "contrato_prestacion_servicios": 61,
+    "actividad_artistica_documentada": 36,
+    "participacion_proyecto": 33,
+    "independiente_cotizante": 32,
+    "cargo_institucional": 24,
+    "actividad_independiente": 19
+   },
+   "fuentes": {
+    "administrativa": 232,
+    "encuesta": 64,
+    "web": 62
+   }
+  },
+  "intervalos": [
+   {
+    "intervalo": "2002-2 a 2008-1",
+    "graduados": 63,
+    "hombres": 41,
+    "mujeres": 22,
+    "sin_dato": 0,
+    "con_experiencia": 35,
+    "con_exp_hombres": 26,
+    "con_exp_mujeres": 9
+   },
+   {
+    "intervalo": "2008-2 a 2013-2",
+    "graduados": 91,
+    "hombres": 63,
+    "mujeres": 28,
+    "sin_dato": 0,
+    "con_experiencia": 57,
+    "con_exp_hombres": 44,
+    "con_exp_mujeres": 13
+   },
+   {
+    "intervalo": "2014-1 a 2019-2",
+    "graduados": 185,
+    "hombres": 109,
+    "mujeres": 75,
+    "sin_dato": 1,
+    "con_experiencia": 105,
+    "con_exp_hombres": 58,
+    "con_exp_mujeres": 46
+   },
+   {
+    "intervalo": "2020-1 a 2021-2",
+    "graduados": 67,
+    "hombres": 37,
+    "mujeres": 30,
+    "sin_dato": 0,
+    "con_experiencia": 41,
+    "con_exp_hombres": 24,
+    "con_exp_mujeres": 17
+   },
+   {
+    "intervalo": "2022-1 a 2026-2",
+    "graduados": 143,
+    "hombres": 87,
+    "mujeres": 56,
+    "sin_dato": 0,
+    "con_experiencia": 48,
+    "con_exp_hombres": 29,
+    "con_exp_mujeres": 19
+   }
+  ],
+  "grados_intervalos": [
+   {
+    "intervalo": "2002-2 a 2008-1",
+    "hombres": 41,
+    "mujeres": 22,
+    "grados": 63
+   },
+   {
+    "intervalo": "2008-2 a 2013-2",
+    "hombres": 63,
+    "mujeres": 28,
+    "grados": 91
+   },
+   {
+    "intervalo": "2014-1 a 2019-2",
+    "hombres": 109,
+    "mujeres": 77,
+    "grados": 186
+   },
+   {
+    "intervalo": "2020-1 a 2021-2",
+    "hombres": 37,
+    "mujeres": 30,
+    "grados": 67
+   },
+   {
+    "intervalo": "2022-1 a 2026-2",
+    "hombres": 87,
+    "mujeres": 56,
+    "grados": 143
+   }
+  ],
+  "anios": {
+   "2002": 6,
+   "2003": 5,
+   "2004": 5,
+   "2005": 15,
+   "2006": 10,
+   "2007": 13,
+   "2008": 17,
+   "2009": 14,
+   "2010": 17,
+   "2011": 13,
+   "2012": 19,
+   "2013": 20,
+   "2014": 31,
+   "2015": 22,
+   "2016": 21,
+   "2017": 39,
+   "2018": 32,
+   "2019": 40,
+   "2020": 29,
+   "2021": 38,
+   "2022": 31,
+   "2023": 19,
+   "2024": 38,
+   "2025": 33,
+   "2026": 22
+  },
+  "2002-2009": {
+   "graduados": 85,
+   "hombres": 59,
+   "mujeres": 26,
+   "sin_dato": 0,
+   "con_experiencia": 48,
+   "con_exp_hombres": 37,
+   "con_exp_mujeres": 11,
+   "ubicacion": {
+    "colombia": 46,
+    "exterior": 11,
+    "ciudades": [
+     {
+      "ciudad": "Medellín",
+      "graduados": 35
+     },
+     {
+      "ciudad": "Bogotá",
+      "graduados": 3
+     },
+     {
+      "ciudad": "Envigado",
+      "graduados": 2
+     },
+     {
+      "ciudad": "Greeley",
+      "graduados": 2
+     },
+     {
+      "ciudad": "Houston",
+      "graduados": 2
+     },
+     {
+      "ciudad": "La Habana",
+      "graduados": 2
+     }
+    ]
+   },
+   "vinculo": {
+    "empleo_remunerado": 30,
+    "participacion_proyecto": 15,
+    "actividad_artistica_documentada": 13,
+    "cargo_institucional": 12,
+    "actividad_independiente": 7,
+    "(sin dato)": 4,
+    "independiente_cotizante": 2,
+    "contrato_prestacion_servicios": 2
+   },
+   "fuentes": {
+    "administrativa": 33,
+    "web": 24,
+    "encuesta": 4
+   }
+  },
+  "2010-2014": {
+   "graduados": 100,
+   "hombres": 63,
+   "mujeres": 37,
+   "sin_dato": 0,
+   "con_experiencia": 59,
+   "con_exp_hombres": 43,
+   "con_exp_mujeres": 16,
+   "ubicacion": {
+    "colombia": 53,
+    "exterior": 10,
+    "ciudades": [
+     {
+      "ciudad": "Medellín",
+      "graduados": 36
+     },
+     {
+      "ciudad": "Bogotá",
+      "graduados": 6
+     },
+     {
+      "ciudad": "Pereira",
+      "graduados": 3
+     },
+     {
+      "ciudad": "Envigado",
+      "graduados": 2
+     }
+    ]
+   },
+   "vinculo": {
+    "empleo_remunerado": 38,
+    "(sin dato)": 16,
+    "contrato_prestacion_servicios": 14,
+    "actividad_artistica_documentada": 9,
+    "participacion_proyecto": 7,
+    "independiente_cotizante": 5,
+    "cargo_institucional": 5,
+    "actividad_independiente": 4
+   },
+   "fuentes": {
+    "administrativa": 47,
+    "encuesta": 16,
+    "web": 15
+   }
+  },
+  "2015-2019": {
+   "graduados": 154,
+   "hombres": 91,
+   "mujeres": 62,
+   "sin_dato": 1,
+   "con_experiencia": 90,
+   "con_exp_hombres": 48,
+   "con_exp_mujeres": 41,
+   "ubicacion": {
+    "colombia": 84,
+    "exterior": 9,
+    "ciudades": [
+     {
+      "ciudad": "Medellín",
+      "graduados": 45
+     },
+     {
+      "ciudad": "Bogotá",
+      "graduados": 5
+     },
+     {
+      "ciudad": "Envigado",
+      "graduados": 4
+     },
+     {
+      "ciudad": "Guarne",
+      "graduados": 3
+     },
+     {
+      "ciudad": "Bello",
+      "graduados": 3
+     },
+     {
+      "ciudad": "Cali",
+      "graduados": 2
+     }
+    ]
+   },
+   "vinculo": {
+    "empleo_remunerado": 61,
+    "contrato_prestacion_servicios": 24,
+    "(sin dato)": 24,
+    "independiente_cotizante": 15,
+    "actividad_artistica_documentada": 9,
+    "participacion_proyecto": 8,
+    "actividad_independiente": 6,
+    "cargo_institucional": 4
+   },
+   "fuentes": {
+    "administrativa": 76,
+    "encuesta": 24,
+    "web": 14
+   }
+  },
+  "2020-2026": {
+   "graduados": 210,
+   "hombres": 124,
+   "mujeres": 86,
+   "sin_dato": 0,
+   "con_experiencia": 89,
+   "con_exp_hombres": 53,
+   "con_exp_mujeres": 36,
+   "ubicacion": {
+    "colombia": 82,
+    "exterior": 4,
+    "ciudades": [
+     {
+      "ciudad": "Medellín",
+      "graduados": 30
+     },
+     {
+      "ciudad": "El Santuario",
+      "graduados": 4
+     },
+     {
+      "ciudad": "Boston",
+      "graduados": 2
+     },
+     {
+      "ciudad": "Envigado",
+      "graduados": 2
+     },
+     {
+      "ciudad": "Granada",
+      "graduados": 2
+     },
+     {
+      "ciudad": "Miami",
+      "graduados": 2
+     }
+    ]
+   },
+   "vinculo": {
+    "empleo_remunerado": 56,
+    "contrato_prestacion_servicios": 21,
+    "(sin dato)": 20,
+    "independiente_cotizante": 10,
+    "actividad_artistica_documentada": 5,
+    "participacion_proyecto": 3,
+    "cargo_institucional": 3,
+    "actividad_independiente": 2
+   },
+   "fuentes": {
+    "administrativa": 76,
+    "encuesta": 20,
+    "web": 9
    }
   }
  }

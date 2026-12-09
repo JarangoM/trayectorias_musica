@@ -4,7 +4,7 @@ Visualizaciones interactivas (JavaScript + SVG, sin dependencias ni servidor) de
 
 | Página | Qué muestra |
 |---|---|
-| `index.html` | Portada con las tres visualizaciones |
+| `index.html` | Observatorio (tablero): resumen ejecutivo, caracterización general, intervalos de graduación por género, sectores, campos funcionales, tipos de cargos y principales empleadores; filtro por cohorte |
 | `sectores.html` | Barras de graduados y experiencias por sector del empleador (por cohorte de grado). A un lado se ve el top de empleadores en general (con el color del sector principal de cada organización); al hacer clic en la barra de un sector aparece la lista de sus empleadores |
 | `cargos.html` | Pestaña 1: grupos de cargos (tipo de actividad) con el top de cargos general a un lado (y los cargos del grupo al hacer clic en su barra). Pestaña 2 (`#cargos`): un gráfico por grupo con sus cargos |
 

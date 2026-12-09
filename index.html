@@ -3,69 +3,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trayectorias de graduados de Música — EAFIT</title>
-<link rel="stylesheet" href="assets/estilos.css?v=202612091200">
-<style>
-  .hero { max-width: 1080px; margin: 0 auto; padding: 72px 28px 36px; }
-  .eyebrow { font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--acento); margin: 0 0 16px; }
-  .hero h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.1; max-width: 18ch; margin: 0 0 18px; letter-spacing: -0.015em; text-wrap: balance; }
-  .hero h1 em { font-style: normal; color: var(--acento); }
-  .intro { max-width: 64ch; color: var(--tenue); font-size: 1.05rem; line-height: 1.65; margin: 0; }
-  .cifras { margin-top: 26px; display: flex; gap: 28px; flex-wrap: wrap; font-size: 0.85rem; color: var(--tenue); }
-  .cifras b { color: var(--texto); font-size: 1.15rem; }
-  .tarjetas { max-width: 1080px; margin: 0 auto; padding: 8px 28px 80px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  @media (max-width: 900px) { .tarjetas { grid-template-columns: 1fr; } }
-  .tarjeta { display: block; text-decoration: none; color: inherit; background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; transition: transform .18s, border-color .18s, box-shadow .18s; }
-  .tarjeta:hover, .tarjeta:focus-visible { transform: translateY(-4px); border-color: var(--acento); box-shadow: var(--sombra); }
-  .mini { background: var(--panel-2); border-bottom: 1px solid var(--borde); display: flex; justify-content: center; padding: 18px 0; }
-  .cuerpo { padding: 18px 20px 22px; }
-  .reg { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--acento); margin: 0 0 8px; }
-  .cuerpo h2 { margin: 0 0 8px; font-size: 1.08rem; }
-  .cuerpo p { margin: 0 0 14px; font-size: 0.88rem; color: var(--tenue); }
-  .pie-t { font-size: 0.74rem; color: var(--tenue); border-top: 1px dashed var(--borde); padding-top: 10px; display: flex; justify-content: space-between; }
-  .pie-t .cta { color: var(--acento); font-weight: 600; }
-</style>
+<title>Observatorio de trayectorias — Música EAFIT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/dashboard.css?v=202612101200">
 </head>
 <body>
-<header class="hero">
-  <p class="eyebrow">Música · Universidad EAFIT</p>
-  <h1>Trayectorias de los <em>graduados</em> de Música</h1>
-  <p class="intro">Visualizaciones interactivas de hacia dónde se dirigen los graduados del pregrado en Música: en qué sectores trabajan, qué organizaciones los vinculan y qué cargos ocupan, según registros administrativos, la web y una encuesta.</p>
-  <div class="cifras">
-    <span><b id="c-exp"></b><br>experiencias laborales</span>
-    <span><b id="c-grad"></b><br>graduados con experiencia registrada</span>
-    <span><b>3</b><br>visualizaciones</span>
+<aside class="lateral">
+  <div class="marca">EAFIT</div>
+  <div class="sub-marca"><i aria-hidden="true"><b style="height:12px"></b><b style="height:20px"></b><b style="height:28px"></b></i><span>Observatorio<br>Laboral</span></div>
+  <nav class="nav" id="nav" aria-label="Secciones">
+    <a href="#resumen" class="activo">Inicio / Resumen ejecutivo</a>
+    <a href="#caracterizacion">Caracterización general</a>
+    <a href="#intervalos">Intervalos de graduación</a>
+    <a href="#sectores">Sectores económicos</a>
+    <a href="#campos">Campos funcionales</a>
+    <a href="#cargos">Tipos de cargos</a>
+    <a href="#empleadores">Principales empleadores</a>
+    <a href="#fuentes">Fuentes y metodología</a>
+  </nav>
+  <div class="pie-l"><strong>Música</strong>Trayectorias de graduados<br><span id="periodo-lateral"></span></div>
+</aside>
+
+<main class="contenido">
+  <header class="cab">
+    <h1>Observatorio de trayectorias de los graduados<span>Música | EAFIT</span></h1>
+    <p>Análisis de la inserción laboral, los campos de desempeño y las trayectorias profesionales de los graduados del pregrado en Música.</p>
+  </header>
+
+  <div class="filtros">
+    <div><label for="f-coh">Cohorte de graduación</label><select id="f-coh"></select></div>
+    <span class="nota-f">El filtro aplica a los indicadores, sectores, campos y cargos; los intervalos se muestran completos.</span>
   </div>
-</header>
-<main class="tarjetas">
-  <a class="tarjeta" href="sectores.html">
-    <div class="mini"><svg width="150" height="120" viewBox="0 0 150 120" aria-hidden="true"><rect x="8" y="58" width="11" height="52" fill="#f79646"/><rect x="22" y="14" width="11" height="96" fill="#4bacc6"/><rect x="44" y="86" width="11" height="24" fill="#f79646"/><rect x="58" y="74" width="11" height="36" fill="#4bacc6"/><rect x="80" y="87" width="11" height="23" fill="#f79646"/><rect x="94" y="77" width="11" height="33" fill="#4bacc6"/><rect x="116" y="91" width="11" height="19" fill="#f79646"/><rect x="130" y="83" width="11" height="27" fill="#4bacc6"/></svg></div>
-    <div class="cuerpo"><p class="reg">REG. 01 — SECTORES</p><h2>Sectores y empleadores</h2>
-      <p>Graduados y experiencias por sector del empleador. Al elegir un sector, la lista de organizaciones aparece a un lado.</p>
-      <div class="pie-t"><span>7 sectores · por cohorte</span><span class="cta">Ver →</span></div></div>
-  </a>
-  <a class="tarjeta" href="cargos.html">
-    <div class="mini"><svg width="180" height="120" viewBox="0 0 180 120" aria-hidden="true"><rect x="14" y="16" width="150" height="14" rx="4" fill="#5b8dfa"/><rect x="14" y="40" width="110" height="14" rx="4" fill="#e167f0"/>
-      <rect x="14" y="64" width="62" height="14" rx="4" fill="#fb8a4a"/><rect x="14" y="88" width="48" height="14" rx="4" fill="#2cc79a"/></svg></div>
-    <div class="cuerpo"><p class="reg">REG. 02 — GRUPOS DE CARGOS</p><h2>Tipo de actividad</h2>
-      <p>Docencia, creación e interpretación, dirección, gestión e investigación. Al elegir un grupo se listan sus cargos.</p>
-      <div class="pie-t"><span>6 grupos de cargos</span><span class="cta">Ver →</span></div></div>
-  </a>
-  <a class="tarjeta" href="cargos.html#cargos">
-    <div class="mini"><svg width="150" height="120" viewBox="0 0 150 120" aria-hidden="true"><g transform="translate(75 60)" fill="none" stroke-width="22" stroke="#e167f0">
-      <circle r="38" stroke-opacity="1" stroke-dasharray="80 240" transform="rotate(-90)"/><circle r="38" stroke-opacity=".7" stroke-dasharray="64 240" stroke-dashoffset="-80" transform="rotate(-90)"/>
-      <circle r="38" stroke-opacity=".45" stroke-dasharray="52 240" stroke-dashoffset="-144" transform="rotate(-90)"/><circle r="38" stroke-opacity=".3" stroke-dasharray="40 240" stroke-dashoffset="-196" transform="rotate(-90)"/></g></svg></div>
-    <div class="cuerpo"><p class="reg">REG. 03 — CARGOS POR GRUPO</p><h2>Cargos específicos</h2>
-      <p>Un gráfico por grupo con los cargos que lo componen (sin los no determinados).</p>
-      <div class="pie-t"><span>cargos normalizados</span><span class="cta">Ver →</span></div></div>
-  </a>
+
+  <section class="kpis" id="kpis" aria-label="Indicadores principales"></section>
+
+  <section id="resumen" class="seccion" style="margin-top:0">
+    <div class="rejilla g-3">
+      <div class="tarjeta"><h2>Resumen ejecutivo</h2><p class="preg" id="resumen-txt" style="color:var(--texto);font-size:.9rem"></p>
+        <a class="boton" href="#caracterizacion">Ver caracterización →</a></div>
+      <div class="tarjeta"><h2>Campos funcionales de desempeño</h2><p class="preg">¿Dónde se concentra la actividad laboral?</p><div id="res-campos"></div></div>
+      <div class="tarjeta"><h2>Sectores económicos de inserción laboral</h2><p class="preg">¿En qué sectores trabajan los graduados?</p><div class="donut-fila" id="res-sectores"></div><p class="nota" id="res-sec-nota"></p></div>
+    </div>
+    <div class="rejilla g-2">
+      <div class="tarjeta"><h2>Evolución de la inserción por sector</h2><p class="preg">¿Cómo cambia la participación de los sectores según la cohorte de graduación?</p><div id="evolucion"></div>
+        <p class="nota">Porcentaje de los graduados de cada cohorte, con experiencia registrada, que han trabajado en el sector. Una persona puede estar en varios sectores.</p></div>
+      <div class="tarjeta azul hallazgos"><h2>Hallazgos clave</h2><ul id="hallazgos"></ul></div>
+    </div>
+  </section>
+
+  <section id="caracterizacion" class="seccion">
+    <h2>Caracterización general de los graduados</h2>
+    <p class="lead">Quiénes son los graduados del listado de la universidad y de cuántos se encontró información laboral. El género proviene del registro administrativo de grados.</p>
+    <div class="rejilla g-3e">
+      <div class="tarjeta"><h3>Género</h3><p class="preg">Graduados del listado</p><div class="donut-fila" id="c-genero"></div><p class="nota" id="c-genero-nota"></p></div>
+      <div class="tarjeta"><h3>Graduados con experiencia registrada</h3><p class="preg">Del total del listado</p><div id="c-cobertura"></div>
+        <p class="nota">«Sin registro» significa que no se halló información laboral pública o administrativa. <strong>No equivale a estar desempleado.</strong></p></div>
+      <div class="tarjeta"><h3>Dónde trabajan</h3><p class="preg">Graduados con experiencia, por ubicación</p><div id="c-ubicacion"></div></div>
+    </div>
+    <div class="rejilla g-2e">
+      <div class="tarjeta"><h3>Tipo de vinculación</h3><p class="preg">Graduados con al menos un registro de cada tipo (una persona puede aparecer en varios)</p><div id="c-vinculo"></div></div>
+      <div class="tarjeta"><h3>Fuente de la información</h3><p class="preg">Graduados con al menos un registro de cada fuente</p><div id="c-fuentes"></div>
+        <p class="nota">Administrativa: PILA, SECOP y Comfama. Web: perfiles y prensa públicos. Encuesta: respuesta del propio graduado.</p></div>
+    </div>
+  </section>
+
+  <section id="intervalos" class="seccion">
+    <h2>Información de intervalos</h2>
+    <p class="lead">Personas graduadas por intervalos de grado, según género, y proporción de cada intervalo con experiencia laboral registrada.</p>
+    <div class="rejilla g-2">
+      <div class="tarjeta"><h3>Personas graduadas por intervalos (Hombres vs Mujeres)</h3><p class="preg">Estudiantes graduados por intervalo de graduación</p><div id="int-chart"></div><p class="nota" id="int-nota"></p></div>
+      <div class="tarjeta"><h3>Detalle por intervalo</h3><p class="preg">Graduados y cobertura de la información laboral</p><div id="int-tabla"></div></div>
+    </div>
+  </section>
+
+  <section id="sectores" class="seccion">
+    <h2>Sectores económicos</h2>
+    <p class="lead">Sector del empleador en cada experiencia laboral registrada. Una persona puede aparecer en varios sectores.</p>
+    <div class="rejilla g-2">
+      <div class="tarjeta"><h3>Graduados por sector</h3><p class="preg">Graduados distintos con al menos una experiencia en el sector</p><div id="sec-barras"></div><div id="sec-notas"></div>
+        <a class="enlace" href="sectores.html">Explorar sectores y empleadores (interactivo) →</a></div>
+      <div class="tarjeta"><h3>Top de empleadores</h3><p class="preg">Organizaciones con 2 o más graduados (color = sector)</p><div id="sec-emp"></div></div>
+    </div>
+  </section>
+
+  <section id="campos" class="seccion">
+    <h2>Campos funcionales</h2>
+    <p class="lead">Tipo de actividad que desempeñan los graduados: docencia, creación e interpretación, dirección musical, gestión, investigación o una actividad no musical.</p>
+    <div class="rejilla g-2">
+      <div class="tarjeta"><h3>Graduados por campo funcional</h3><p class="preg">Graduados distintos con al menos una experiencia en el campo</p><div id="cam-barras"></div><p class="nota" id="cam-nota"></p></div>
+      <div class="tarjeta"><h3>Distribución de experiencias</h3><p class="preg">Experiencias con tipo de actividad determinado</p><div class="donut-fila" id="cam-donut"></div></div>
+    </div>
+  </section>
+
+  <section id="cargos" class="seccion">
+    <h2>Tipos de cargos</h2>
+    <p class="lead">Cargos específicos más frecuentes (ocupados por 2 o más graduados). El color indica el campo funcional.</p>
+    <div class="rejilla g-2">
+      <div class="tarjeta"><h3>Cargos más frecuentes</h3><p class="preg">Graduados por cargo</p><div id="car-barras"></div>
+        <a class="enlace" href="cargos.html">Explorar grupos de cargos (interactivo) →</a></div>
+      <div class="tarjeta"><h3>Cargos por campo funcional</h3><p class="preg">Los principales cargos dentro de cada campo</p><div id="car-grupos"></div></div>
+    </div>
+  </section>
+
+  <section id="empleadores" class="seccion">
+    <div class="rejilla g-2">
+      <div class="tarjeta"><h2>Principales empleadores</h2><p class="preg">Organizaciones con más graduados vinculados</p><div id="emp-tabla"></div>
+        <a class="enlace" href="sectores.html">Ver el listado completo →</a></div>
+      <div class="tarjeta azul"><h2>De la evidencia a las oportunidades</h2><div id="oportunidades" style="font-size:.9rem"></div>
+        <a class="boton" href="cargos.html">Explorar los cargos →</a></div>
+    </div>
+  </section>
+
+  <section id="fuentes" class="seccion">
+    <h2>Fuentes y metodología</h2>
+    <div class="rejilla g-2e">
+      <div class="tarjeta"><h3>Fuentes</h3><p class="preg" style="color:var(--texto)">Listado administrativo de grados del programa; registros administrativos (PILA, SECOP y cotizaciones a Comfama); información pública en la web (perfiles profesionales, prensa y repositorios) y una encuesta a graduados.</p></div>
+      <div class="tarjeta"><h3>Protección de datos y alcance</h3><p class="preg" style="color:var(--texto)">Solo se publican conteos agregados (Ley 1581 de 2012). Un empleador o un cargo aparece solo si lo comparten 2 o más graduados. Las cifras describen los registros encontrados, no el mercado laboral completo; la investigación no mide ingresos ni estabilidad.</p></div>
+    </div>
+  </section>
+  <footer class="pie"><p id="pie-dato"></p></footer>
 </main>
-<footer class="pie"><p>Fuente: base consolidada de graduados de Música (549 graduados), con datos de web, SECOP, PILA, Comfama y encuesta. Solo se publican conteos agregados.</p></footer>
-<script src="datos/musica_datos.js?v=202612091200"></script>
-<script>
-  const f = (n) => Number(n).toLocaleString("es-CO");
-  document.getElementById("c-exp").textContent = f(MUSICA_DATA.universo.experiencias);
-  document.getElementById("c-grad").textContent = f(MUSICA_DATA.universo.graduados);
-</script>
+<div id="tooltip" role="tooltip"></div>
+<script src="datos/musica_datos.js?v=202612101200"></script>
+<script src="assets/dashboard.js?v=202612101200"></script>
 </body>
 </html>
