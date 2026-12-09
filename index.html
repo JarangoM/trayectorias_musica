@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/dashboard.css?v=202612101200">
+<link rel="stylesheet" href="assets/dashboard.css?v=202612101500">
 </head>
 <body>
 <aside class="lateral">
@@ -34,7 +34,9 @@
 
   <div class="filtros">
     <div><label for="f-coh">Cohorte de graduación</label><select id="f-coh"></select></div>
-    <span class="nota-f">El filtro aplica a los indicadores, sectores, campos y cargos; los intervalos se muestran completos.</span>
+    <div><span class="rotulo">Contar por</span><span id="ctrl-unidad" class="chips"></span></div>
+    <div><label for="f-orden">Ordenar</label><select id="f-orden"><option value="desc">Mayor a menor</option><option value="asc">Menor a mayor</option><option value="alfa">Alfabético</option></select></div>
+    <span class="nota-f">Los filtros aplican a indicadores, sectores, campos y cargos. En los gráficos, haz clic en una barra para ver su detalle.</span>
   </div>
 
   <section class="kpis" id="kpis" aria-label="Indicadores principales"></section>
@@ -82,9 +84,9 @@
     <h2>Sectores económicos</h2>
     <p class="lead">Sector del empleador en cada experiencia laboral registrada. Una persona puede aparecer en varios sectores.</p>
     <div class="rejilla g-2">
-      <div class="tarjeta"><h3>Graduados por sector</h3><p class="preg">Graduados distintos con al menos una experiencia en el sector</p><div id="sec-barras"></div><div id="sec-notas"></div>
+      <div class="tarjeta"><h3>Sectores que demandan graduados</h3><p class="preg" id="sec-sub">Haz clic en un sector para ver sus empleadores.</p><label class="check"><input type="checkbox" id="chk-nd"> Incluir «No determinado»</label><div id="sec-barras"></div><div id="sec-notas"></div>
         <a class="enlace" href="sectores.html">Explorar sectores y empleadores (interactivo) →</a></div>
-      <div class="tarjeta"><h3>Top de empleadores</h3><p class="preg">Organizaciones con 2 o más graduados (color = sector)</p><div id="sec-emp"></div></div>
+      <div class="tarjeta"><div class="cab-panel"><div><h3 id="sec-emp-t">Top de empleadores</h3><p class="preg" id="sec-emp-s"></p></div><button type="button" class="chip" id="sec-back" hidden>← Top general</button></div><div id="sec-emp"></div><div class="nota" id="sec-emp-nota"></div><button type="button" class="chip" id="sec-todos" hidden></button></div>
     </div>
   </section>
 
@@ -92,8 +94,8 @@
     <h2>Campos funcionales</h2>
     <p class="lead">Tipo de actividad que desempeñan los graduados: docencia, creación e interpretación, dirección musical, gestión, investigación o una actividad no musical.</p>
     <div class="rejilla g-2">
-      <div class="tarjeta"><h3>Graduados por campo funcional</h3><p class="preg">Graduados distintos con al menos una experiencia en el campo</p><div id="cam-barras"></div><p class="nota" id="cam-nota"></p></div>
-      <div class="tarjeta"><h3>Distribución de experiencias</h3><p class="preg">Experiencias con tipo de actividad determinado</p><div class="donut-fila" id="cam-donut"></div></div>
+      <div class="tarjeta"><h3>Campos funcionales de desempeño</h3><p class="preg" id="cam-sub">Haz clic en un campo para ver sus cargos.</p><div id="cam-barras"></div><p class="nota" id="cam-nota"></p><div class="donut-fila" id="cam-donut" style="margin-top:12px"></div></div>
+      <div class="tarjeta"><div class="cab-panel"><div><h3 id="cam-c-t">Cargos</h3><p class="preg" id="cam-c-s"></p></div><button type="button" class="chip" id="cam-back" hidden>← Todos los campos</button></div><div id="cam-cargos"></div><div class="nota" id="cam-c-nota"></div></div>
     </div>
   </section>
 
@@ -101,7 +103,7 @@
     <h2>Tipos de cargos</h2>
     <p class="lead">Cargos específicos más frecuentes (ocupados por 2 o más graduados). El color indica el campo funcional.</p>
     <div class="rejilla g-2">
-      <div class="tarjeta"><h3>Cargos más frecuentes</h3><p class="preg">Graduados por cargo</p><div id="car-barras"></div>
+      <div class="tarjeta"><h3 id="car-t">Cargos más frecuentes</h3><p class="preg" id="car-s">Filtra por campo funcional.</p><div class="chips" id="car-chips" style="margin-bottom:12px"></div><div id="car-barras"></div><div class="nota" id="car-nota"></div><button type="button" class="chip" id="car-todos" hidden></button>
         <a class="enlace" href="cargos.html">Explorar grupos de cargos (interactivo) →</a></div>
       <div class="tarjeta"><h3>Cargos por campo funcional</h3><p class="preg">Los principales cargos dentro de cada campo</p><div id="car-grupos"></div></div>
     </div>
@@ -126,7 +128,7 @@
   <footer class="pie"><p id="pie-dato"></p></footer>
 </main>
 <div id="tooltip" role="tooltip"></div>
-<script src="datos/musica_datos.js?v=202612101200"></script>
-<script src="assets/dashboard.js?v=202612101200"></script>
+<script src="datos/musica_datos.js?v=202612101500"></script>
+<script src="assets/dashboard.js?v=202612101500"></script>
 </body>
 </html>

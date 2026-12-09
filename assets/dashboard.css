@@ -118,3 +118,16 @@ svg text { font-family: var(--sans); }
 }
 @media (max-width: 560px) { .kpis { grid-template-columns: 1fr; } .hb .n { text-align: left; } .hb .f { grid-template-columns: 1fr 104px; } .hb .p { grid-column: 1 / -1; order: 3; } }
 @media print { .lateral, .filtros { display: none; } .contenido { margin: 0; } .tarjeta { break-inside: avoid; } }
+
+/* interactividad */
+.chips { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.chip { font: inherit; font-size: 0.84rem; padding: 6px 13px; border-radius: 99px; border: 1px solid var(--borde); background: #fff; color: var(--texto); cursor: pointer; }
+.chip:hover { border-color: var(--medio); background: var(--palido); }
+.chip[aria-pressed="true"] { background: var(--azul); border-color: var(--azul); color: #fff; font-weight: 600; }
+.rotulo { font-weight: 600; font-size: 0.88rem; margin-right: 8px; }
+.check { display: inline-flex; gap: 6px; align-items: center; font-size: 0.84rem; color: var(--tenue); margin: 0 0 10px; cursor: pointer; }
+.cab-panel { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.hb .f.clic { cursor: pointer; border-radius: 8px; padding: 2px 4px; margin: -2px -4px; }
+.hb .f.clic:hover { background: var(--palido); }
+.hb .f.sel { background: #dbe8f9; outline: 1px solid var(--medio); }
+.hb.hay-sel .f:not(.sel) { opacity: 0.5; }

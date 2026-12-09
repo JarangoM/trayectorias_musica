@@ -6,7 +6,7 @@
   const f = (n) => Number(n).toLocaleString("es-CO");
   const pc = (n, t, d = 1) => (t ? ((100 * n) / t).toFixed(d).replace(".", ",") + " %" : "—");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const estado = { coh: "todas" };
+  const estado = { coh: "todas", unidad: "grad", orden: "desc", nd: false, selSec: null, todosEmp: false, selGrupo: null, todosCar: false };
 
   // paleta azul institucional (consistente en todas las vistas)
   const COL_SECTOR = { "Educación": "#0b2559", "Orquestas y agrupaciones": "#1b5fb4", "Gestión y política cultural (pública)": "#4a90db", "Industria musical y de entretenimiento": "#8dbbec",
@@ -27,16 +27,24 @@
   const conTip = (el, h) => { el.addEventListener("mousemove", (e) => showTip(h, e)); el.addEventListener("mouseleave", hideTip); };
 
   // barras horizontales: filas [{n, v, color, txt?, tip}]; ancho relativo al máximo (o a `tope`)
-  function hbars(id, filas, tope) {
+  function hbars(id, filas, tope, op) {
+    op = op || {};
     const c = $(id), max = tope || Math.max(1, ...filas.map((r) => r.v));
     c.innerHTML = '<div class="hb"></div>';
+    const cont = c.firstChild;
+    if (op.sel) cont.classList.add("hay-sel");
     filas.forEach((r) => {
-      const fila = document.createElement("div"); fila.className = "f";
+      const fila = document.createElement("div"); fila.className = "f" + (op.onClick ? " clic" : "") + (op.sel && op.sel === r.id ? " sel" : "");
       fila.innerHTML = `<div class="n">${esc(r.n)}</div><div class="p"><i style="width:${(100 * r.v) / max}%;background:${r.color}"></i></div><div class="v">${r.txt != null ? r.txt : f(r.v)}</div>`;
       if (r.tip) conTip(fila, r.tip);
-      c.firstChild.appendChild(fila);
+      if (op.onClick) { fila.tabIndex = 0; fila.setAttribute("role", "button"); fila.addEventListener("click", () => { hideTip(); op.onClick(r.id); }); fila.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); op.onClick(r.id); } }); }
+      cont.appendChild(fila);
     });
   }
+  const ordenar = (l, val, nom) => { const o = estado.orden, x = l.slice(); if (o === "alfa") x.sort((a, b) => nom(a).localeCompare(nom(b), "es")); else x.sort((a, b) => (o === "asc" ? val(a) - val(b) : val(b) - val(a)) || nom(a).localeCompare(nom(b), "es")); return x; };
+  const chips = (id, opts, val, cb) => { const c = $(id); c.innerHTML = ""; opts.forEach((o) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = o.label; b.setAttribute("aria-pressed", String(o.id === val)); b.addEventListener("click", () => cb(o.id)); c.appendChild(b); }); };
+  const UNI = [{ id: "grad", label: "Graduados" }, { id: "exp", label: "Experiencias" }];
+  const fv = (n, t) => f(n) + " · " + pc(n, t, 0);
 
   function punto(cx, cy, r, ang) { const a = ((ang - 90) * Math.PI) / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
   function arco(cx, cy, r0, r1, a0, a1) {
@@ -180,32 +188,74 @@
       `</tbody></table></div><p class="nota">«Personas con experiencia» son graduados con algún registro laboral encontrado (sobre las personas de cada intervalo); no es una tasa de empleo. Los graduados recientes tienen menos tiempo para acumular registros.</p>`;
   }
 
-  // ── sectores ──
+  // ── sectores (interactivo: clic en un sector → sus empleadores) ──
   function sectores() {
-    const s = sectoresOrd(), tot = SD().total.grad;
-    hbars("sec-barras", s.map((x) => ({ n: x.sector, v: x.grad, color: colS(x.sector), txt: f(x.grad) + " · " + pc(x.grad, tot, 0), tip: `<strong>${esc(x.sector)}</strong><br>${f(x.grad)} graduados · ${f(x.exp)} experiencias` })), tot);
-    const nd = s.find((x) => x.sector === "No determinado"), ot = s.find((x) => x.sector === "Otros sectores"), n = [];
+    const u = estado.unidad, v = SD(), tot = v.total[u];
+    let s = v.items.filter((x) => estado.nd || x.sector !== "No determinado");
+    if (estado.selSec && !s.some((x) => x.sector === estado.selSec)) estado.selSec = null;
+    s = ordenar(s, (x) => x[u], (x) => x.sector);
+    const un = u === "grad" ? "graduados" : "experiencias";
+    hbars("sec-barras", s.map((x) => ({ id: x.sector, n: x.sector, v: x[u], color: colS(x.sector), txt: fv(x[u], tot), tip: `<strong>${esc(x.sector)}</strong><br>${f(x.grad)} graduados · ${f(x.exp)} experiencias` })), tot,
+      { sel: estado.selSec, onClick: (id) => { estado.selSec = estado.selSec === id ? null : id; estado.todosEmp = false; sectores(); } });
+    const nd = v.items.find((x) => x.sector === "No determinado"), ot = v.items.find((x) => x.sector === "Otros sectores"), n = [];
     const caja = (col, tit, x, txt) => `<div class="aclaracion" style="border-left-color:${col}"><strong>${tit}</strong> · ${f(x.grad)} graduados, ${f(x.exp)} experiencias<br>${txt}</div>`;
     if (ot) n.push(caja(colS("Otros sectores"), "Nota sobre «Otros sectores»", ot, "Reúne empleadores cuya actividad no es musical ni cultural: por ejemplo, centros de contacto, empresas de empleo temporal, plataformas de formación en línea, editoriales y comunidades religiosas, y también empleadores personas naturales. Casi todo proviene de registros de cotización (PILA), que informan el empleador pero no el cargo; por eso no se sabe qué hacía la persona. Incluye algunas categorías de cotización de Comfama que no identifican a un empleador."));
-    if (nd) n.push(caja(colS("No determinado"), "Nota sobre «No determinado»", nd, "Casi por completo son aportes a seguridad social de trabajadores independientes sin empleador reportado: se sabe que hubo actividad, pero no la organización ni el sector. No significa que el trabajo no sea musical."));
+    if (nd) n.push(caja(colS("No determinado"), "Nota sobre «No determinado»", nd, "Casi por completo son aportes a seguridad social de trabajadores independientes sin empleador reportado: se sabe que hubo actividad, pero no la organización ni el sector. No significa que el trabajo no sea musical." + (estado.nd ? "" : " Esta categoría está oculta del gráfico; actívala con «Incluir No determinado».")));
     $("sec-notas").innerHTML = n.join("");
-    const e = SD().general.empleadores.slice(0, 10);
-    hbars("sec-emp", e.map((x) => ({ n: x.nombre, v: x.grad, color: colS(x.sector), txt: f(x.grad), tip: `<strong>${esc(x.nombre)}</strong><br>${esc(x.sector)}<br>${f(x.grad)} graduados · ${f(x.exp)} experiencias` })));
+    // panel de empleadores
+    const it = estado.selSec ? v.items.find((x) => x.sector === estado.selSec) : null, G = it || v.general;
+    $("sec-back").hidden = !it;
+    $("sec-emp-t").textContent = it ? `Empleadores — ${it.sector}` : "Top de empleadores — todos los sectores";
+    $("sec-emp-s").textContent = `${f(G.exp)} experiencias · ${f(G.grad)} graduados. Organizaciones con 2 o más graduados${it ? "" : " (color = sector)"}.`;
+    const lista = ordenar(G.empleadores, (x) => x[u], (x) => x.nombre), cap = 12, rec = !estado.todosEmp && lista.length > cap, mostrar = rec ? ordenar(G.empleadores, (x) => x[u], (x) => x.nombre).sort((a, b) => b[u] - a[u]).slice(0, cap) : lista;
+    if (!lista.length) $("sec-emp").innerHTML = '<p class="nota">Ninguna organización de este sector tiene 2 o más graduados.</p>';
+    else hbars("sec-emp", mostrar.map((x) => ({ n: x.nombre, v: x[u], color: colS(x.sector || (it && it.sector)), txt: f(x[u]), tip: `<strong>${esc(x.nombre)}</strong>${x.sector ? "<br>" + esc(x.sector) : ""}<br>${f(x.grad)} graduados · ${f(x.exp)} experiencias` })));
+    const b = $("sec-todos"); b.hidden = lista.length <= cap; b.textContent = estado.todosEmp ? `Ver solo el top ${cap}` : `Ver los ${lista.length} empleadores`;
+    const nn = [];
+    if (G.otros_empleadores) nn.push(`Otros empleadores: ${f(G.otros_empleadores.organizaciones)} organizaciones con un solo graduado (${f(G.otros_empleadores.exp)} experiencias).`);
+    if (G.sin_organizacion) nn.push(`Sin organización identificable (independientes, personas naturales o no especificada): ${f(G.sin_organizacion.exp)} experiencias.`);
+    $("sec-emp-nota").textContent = nn.join(" ");
   }
 
-  // ── campos funcionales ──
+  // ── lista de cargos reutilizable (campos funcionales y tipos de cargos) ──
+  function listaCargos(contId, cap, todos) {
+    const u = estado.unidad, sel = estado.selGrupo, it = sel ? CD().items.find((x) => x.grupo === sel) : null, base = it ? it.cargos || [] : CD().general.cargos;
+    const l = ordenar(base, (x) => x[u], (x) => x.cargo), rec = !todos && l.length > cap, m = rec ? base.slice().sort((a, b) => b[u] - a[u] || a.cargo.localeCompare(b.cargo, "es")).slice(0, cap) : l;
+    if (!l.length) $(contId).innerHTML = '<p class="nota">Ningún cargo de este campo lo ocupan 2 o más graduados.</p>';
+    else hbars(contId, m.map((x) => ({ n: x.cargo, v: x[u], color: COL_GRUPO[x.grupo || sel], txt: f(x[u]), tip: `<strong>${esc(x.cargo)}</strong><br>${esc(NOM_GRUPO[x.grupo || sel])}<br>${f(x.grad)} graduados · ${f(x.exp)} experiencias` })));
+    return { total: l.length, it };
+  }
+
+  // ── campos funcionales (interactivo: clic en un campo → sus cargos) ──
   function campos() {
-    const g = gruposOrd(), tot = CD().total.grad;
-    hbars("cam-barras", g.map((x) => ({ n: NOM_GRUPO[x.grupo], v: x.grad, color: COL_GRUPO[x.grupo], txt: f(x.grad) + " · " + pc(x.grad, tot, 0), tip: `<strong>${esc(NOM_GRUPO[x.grupo])}</strong><br>${f(x.grad)} graduados · ${f(x.exp)} experiencias` })), tot);
+    const u = estado.unidad, tot = CD().total[u];
+    let g = gruposOrd();
+    if (estado.selGrupo && !g.some((x) => x.grupo === estado.selGrupo)) estado.selGrupo = null;
+    g = ordenar(g, (x) => x[u], (x) => NOM_GRUPO[x.grupo]);
+    hbars("cam-barras", g.map((x) => ({ id: x.grupo, n: NOM_GRUPO[x.grupo], v: x[u], color: COL_GRUPO[x.grupo], txt: fv(x[u], tot), tip: `<strong>${esc(NOM_GRUPO[x.grupo])}</strong><br>${f(x.grad)} graduados · ${f(x.exp)} experiencias` })), tot,
+      { sel: estado.selGrupo, onClick: (id) => { estado.selGrupo = estado.selGrupo === id ? null : id; estado.todosCar = false; campos(); cargos(); } });
     const nd = CD().items.find((x) => x.grupo === "no_determinado");
     $("cam-nota").textContent = nd ? `No se muestran ${f(nd.exp)} experiencias sin tipo de actividad determinado (por ejemplo, registros de cotización sin cargo), de ${f(nd.grad)} graduados.` : "";
-    donut("cam-donut", g.map((x) => ({ n: NOM_GRUPO[x.grupo], v: x.exp, color: COL_GRUPO[x.grupo] })), [f(g.reduce((s, x) => s + x.exp, 0)), "experiencias"], 190);
+    donut("cam-donut", g.map((x) => ({ n: NOM_GRUPO[x.grupo], v: x.exp, color: COL_GRUPO[x.grupo] })), [f(g.reduce((s, x) => s + x.exp, 0)), "experiencias"], 170);
+    const r = listaCargos("cam-cargos", 8, false), it = r.it;
+    $("cam-back").hidden = !it;
+    $("cam-c-t").textContent = it ? `Cargos — ${NOM_GRUPO[it.grupo]}` : "Top cargos — todos los campos";
+    $("cam-c-s").textContent = it ? `${f(it.exp)} experiencias · ${f(it.grad)} graduados. ${it.grupo === "no_musical" ? "Lista completa de ocupaciones no relacionadas con la música." : "Cargos ocupados por 2 o más graduados."}` : "El color indica el campo funcional. Cargos ocupados por 2 o más graduados.";
+    $("cam-c-nota").textContent = r.total > 8 ? `Se muestran los 8 principales de ${r.total}; la lista completa está en «Tipos de cargos».` : "";
   }
 
-  // ── cargos ──
+  // ── tipos de cargos (filtro por campo funcional) ──
   function cargos() {
-    const G = CD().general, c = G.cargos.slice().sort((a, b) => b.grad - a.grad || b.exp - a.exp).slice(0, 12);
-    hbars("car-barras", c.map((x) => ({ n: x.cargo, v: x.grad, color: COL_GRUPO[x.grupo], txt: f(x.grad), tip: `<strong>${esc(x.cargo)}</strong><br>${esc(NOM_GRUPO[x.grupo])}<br>${f(x.grad)} graduados · ${f(x.exp)} experiencias` })));
+    const grupos = [{ id: "", label: "Todos los campos" }].concat(gruposOrd().map((g) => ({ id: g.grupo, label: NOM_GRUPO[g.grupo] })));
+    chips("car-chips", grupos.map((x) => ({ id: x.id, label: x.label })), estado.selGrupo || "", (id) => { estado.selGrupo = id || null; estado.todosCar = false; campos(); cargos(); });
+    const r = listaCargos("car-barras", 12, estado.todosCar), it = r.it;
+    $("car-t").textContent = it ? `Cargos — ${NOM_GRUPO[it.grupo]}` : "Cargos más frecuentes";
+    $("car-s").textContent = it ? `${f(it.exp)} experiencias · ${f(it.grad)} graduados.` : "Cargos ocupados por 2 o más graduados; el color indica el campo funcional.";
+    const b = $("car-todos"); b.hidden = r.total <= 12; b.textContent = estado.todosCar ? "Ver solo el top 12" : `Ver los ${r.total} cargos`;
+    const G = it || CD().general, nn = [];
+    if (G.otros_cargos) nn.push(`Otros cargos: ${f(G.otros_cargos.cargos)} denominaciones con un solo graduado (${f(G.otros_cargos.exp)} experiencias).`);
+    if (G.sin_cargo) nn.push(`Sin cargo determinado: ${f(G.sin_cargo.exp)} experiencias (no se grafican).`);
+    $("car-nota").textContent = nn.join(" ");
     $("car-grupos").innerHTML = gruposOrd().filter((g) => g.grupo !== "no_musical" && g.cargos && g.cargos.length).map((g) =>
       `<div style="margin-bottom:12px"><div style="display:flex;gap:8px;align-items:center;font-weight:600;font-size:.88rem"><span class="pastilla" style="background:${COL_GRUPO[g.grupo]};${["musical_gestion", "musical_investigacion"].includes(g.grupo) ? "color:#0b2559" : ""}">${esc(NOM_GRUPO[g.grupo])}</span><span style="color:var(--tenue);font-weight:400">${f(g.grad)} graduados</span></div>` +
       `<div style="font-size:.84rem;color:var(--tenue);margin-top:3px">${g.cargos.slice(0, 4).map((x) => esc(x.cargo) + " (" + x.grad + ")").join(" · ")}</div></div>`).join("");
@@ -227,12 +277,18 @@
     ].filter(Boolean).map((x) => `<li style="margin:6px 0">${x}</li>`).join("") + `</ul>`;
   }
 
-  function dibujar() { kpis(); resumen(); caracterizacion(); sectores(); campos(); cargos(); empleadores(); }
+  function dibujar() { chips("ctrl-unidad", UNI, estado.unidad, (id) => { estado.unidad = id; dibujar(); }); kpis(); resumen(); caracterizacion(); sectores(); campos(); cargos(); empleadores(); }
 
   // ── arranque ──
   const sel = $("f-coh");
   D.cohortes.forEach((c) => { const o = document.createElement("option"); o.value = c.id; o.textContent = c.label; sel.appendChild(o); });
   sel.addEventListener("change", () => { estado.coh = sel.value; dibujar(); });
+  $("f-orden").addEventListener("change", (e) => { estado.orden = e.target.value; dibujar(); });
+  $("chk-nd").addEventListener("change", (e) => { estado.nd = e.target.checked; sectores(); });
+  $("sec-back").addEventListener("click", () => { estado.selSec = null; estado.todosEmp = false; sectores(); });
+  $("sec-todos").addEventListener("click", () => { estado.todosEmp = !estado.todosEmp; sectores(); });
+  $("cam-back").addEventListener("click", () => { estado.selGrupo = null; campos(); cargos(); });
+  $("car-todos").addEventListener("click", () => { estado.todosCar = !estado.todosCar; cargos(); });
   intervalos();
   dibujar();
   $("pie-dato").textContent = `Datos generados el ${D.generado.slice(0, 10)}. ${D.universo.definicion} Umbral de privacidad: organizaciones y cargos con ${D.umbral_k} o más graduados.`;
