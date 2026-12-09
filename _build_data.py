@@ -124,6 +124,7 @@ def nombre_org(k, v, crudos):
     mixtos = [c for c in crudos if not c.isupper() and not c.islower()]      # preferir una variante bien escrita
     base = pd.Series(mixtos).value_counts().index[0] if mixtos else v
     t = re.sub(r"\s*\(.*?\)", "", bonito(base)).replace("*", "").strip(" -.")
+    t = re.sub(r"\s+Comprador$", "", t)   # sufijo del registro SECOP
     return titulo_es(re.sub(r"\s*-\s*oficial$", "", t, flags=re.I))
 
 
@@ -134,7 +135,7 @@ NOMBRE_ORG = {k: nombre_org(k, v, crudos[k]) for k, v in vis.items()}
 GRUPOS = [  # id, nombre, color claro, color oscuro
     ("musical_docencia", "Docencia musical", "#2563eb", "#5b8dfa"),
     ("musical_creacion_interpretacion", "Creación e interpretación", "#c026d3", "#e167f0"),
-    ("musical_direccion", "Dirección", "#ea580c", "#fb8a4a"),
+    ("musical_direccion", "Dirección Musical", "#ea580c", "#fb8a4a"),
     ("musical_gestion", "Gestión musical y cultural", "#0f9d74", "#2cc79a"),
     ("musical_investigacion", "Investigación musical", "#b45309", "#e0a03a"),
     ("no_musical", "Actividad no musical", "#64748b", "#94a3b8"),
@@ -300,6 +301,83 @@ for cid, _ in COHORTES:
                "sin_cargo": cuenta(v[v.cargo.isna() & (v.grupo != "no_determinado")]) if (v.cargo.isna() & (v.grupo != "no_determinado")).any() else None}
     cargo_datos[cid] = {"total": cuenta(v), "items": gi, "general": general}
 
+# ------------------------------------------------------------------ arquetipos (para familias de estudiantes de secundaria)
+FAMILIA = {
+    "Docente de música": "DOC", "Docente universitario": "DOC", "Docente de instrumento o canto": "DOC", "Artista formador": "DOC", "Docente de aula": "DOC",
+    "Músico de orquesta": "INT", "Intérprete instrumentista": "INT", "Cantante": "INT", "Director musical": "DIR",
+    "Gestor cultural": "GES", "Director o coordinador de escuela de música": "GES", "Coordinador o líder de proyectos y programas": "GES",
+    "Directivo de organización cultural": "GES", "Analista": "GES",
+    "Compositor": "CRE", "Arreglista": "CRE", "Productor musical": "CRE", "Ingeniero o diseñador de sonido": "CRE", "Investigador": "INV",
+}
+m["familia"] = m.cargo.map(FAMILIA)
+fam = m[m.familia.notna()]
+BASE_ARQ = fam.graduate_id.nunique()
+por_grad = fam.groupby("graduate_id").familia.agg(lambda s: frozenset(s))
+NOMBRE_FAM = {"DOC": "docencia", "INT": "interpretación", "DIR": "dirección", "GES": "gestión cultural", "CRE": "composición, arreglo o producción", "INV": "investigación"}
+
+# Competencias: NO se miden en los graduados. Salen de (a) avisos de empleo y convocatorias revisados en el informe «Mercado laboral para egresados de
+# Música EAFIT» y (b) entrevistas de la investigación. Cada una indica su fuente.
+ARQ_DEF = [
+    dict(id="docente", familia="DOC", nombre="El músico-docente", frase="Enseña música: en la universidad, en escuelas de música municipales, en colegios o en academias.",
+         campo="Docencia musical", cargos_clave=["Docente de música", "Docente universitario", "Docente de instrumento o canto", "Artista formador"],
+         competencias=[
+             ("Pedagogía y diseño de procesos de formación", "Aviso: Banco de Formadores de Medellín (procesos de 50 horas) y formadores del Ministerio de las Culturas"),
+             ("Dominio de un instrumento o del canto a nivel profesional", "Entrevista a la dirección del programa: la formación en un instrumento «ha estado muy ligada a la docencia»"),
+             ("Formulación y rendición de proyectos (gran parte de la docencia pública se contrata por proyectos)", "Informe de mercado, competencias sugeridas por la evidencia"),
+         ]),
+    dict(id="interprete", familia="INT", nombre="El intérprete de orquesta", frase="Toca en orquestas y agrupaciones, como músico de fila, principal o concertino, dentro y fuera del país.",
+         campo="Creación e interpretación", cargos_clave=["Músico de orquesta", "Intérprete instrumentista", "Cantante"], emp_sectores=["Orquestas y agrupaciones"],
+         competencias=[
+             ("Preparar audiciones (incluida la audición a ciegas) y repertorio de orquesta", "Avisos: Orquesta Departamental de Antioquia y Orquesta Filarmónica de Bogotá (con telón)"),
+             ("Idiomas: inglés para becas y academias; alemán para orquestas de Berlín", "Avisos: Karajan-Akademie y academias internacionales"),
+             ("Trabajar por proyectos y servicios (bancos de supernumerarios)", "Avisos: banco de supernumerarios de la Filarmónica de Bogotá"),
+         ]),
+    dict(id="gestor", familia="GES", nombre="El gestor cultural", frase="Organiza, produce y coordina proyectos, programas y escuelas de música en entidades públicas, cajas de compensación y fundaciones.",
+         campo="Gestión musical y cultural", cargos_clave=["Gestor cultural", "Director o coordinador de escuela de música", "Coordinador o líder de proyectos y programas", "Directivo de organización cultural"],
+         competencias=[
+             ("Formular y rendir cuentas de proyectos para convocatorias (SINAC, Concertación, ICPA, Ibermúsicas)", "Informe de mercado: casi todo el ingreso por proyecto pasa por ahí"),
+             ("Producción de eventos y de sonido; programación y mediación cultural", "Avisos: Comfama y festivales (los cargos más frecuentes del campo)"),
+             ("Mercadeo cultural, comunicaciones, bases de datos y conocimiento de audiencias", "Entrevista a la dirección del programa y aviso del Volontariat de la Karajan-Akademie"),
+         ]),
+    dict(id="creador", familia="CRE", nombre="El creador: compositor, arreglista y productor", frase="Crea música para otros: compone, arregla o produce, casi siempre por proyectos y de forma independiente.",
+         campo="Creación e interpretación", cargos_clave=["Compositor", "Productor musical", "Arreglista", "Ingeniero o diseñador de sonido"],
+         competencias=[
+             ("Postularse a becas y convocatorias de creación", "Registros de graduados: becas de creación de la Alcaldía de Medellín y de composición del Ministerio de Cultura"),
+             ("Derechos de autor y gestión de derechos", "Entrevista a la dirección del programa («aún no se logra esa conexión») e informe de mercado (debate SAYCO)"),
+             ("Producción y tecnología de sonido; trabajo en equipo con roles técnicos y de datos", "Informe de mercado: Comfama (ingeniería de sonido) y Medellín Music Lab"),
+         ]),
+]
+ARQUETIPOS = {"base_graduados": int(BASE_ARQ), "graduados_con_experiencia": int(N_GRAD),
+              "nota_competencias": "Las competencias no se midieron en los graduados: salen de avisos de empleo y convocatorias (2026) y de entrevistas de la investigación.", "items": []}
+for a in ARQ_DEF:
+    ids = set(fam[fam.familia == a["familia"]].graduate_id)
+    sub_f = fam[fam.familia == a["familia"]]
+    otras = por_grad[por_grad.index.isin(ids)].map(lambda s: sorted(s - {a["familia"]}))
+    sect = sub_f.groupby("sector").graduate_id.nunique().sort_values(ascending=False)
+    cargos = sub_f.groupby("cargo").graduate_id.nunique().sort_values(ascending=False)
+    sub_e = sub_f[sub_f.sector.isin(a["emp_sectores"])] if a.get("emp_sectores") else sub_f
+    emp = sub_e[sub_e.org_norm.notna()].groupby("org_norm").graduate_id.nunique()
+    emp = emp[emp >= K].sort_values(ascending=False)
+    coh = m[m.graduate_id.isin(ids)].drop_duplicates("graduate_id").cohorte.value_counts()
+    ext = sub_f[(sub_f.country != "") & (sub_f.country != "Colombia")].graduate_id.nunique()
+    vin = sub_f.employment_type.replace("", "(sin dato)").value_counts()
+    combina = {}
+    for l in otras:
+        for f in l:
+            combina[NOMBRE_FAM[f]] = combina.get(NOMBRE_FAM[f], 0) + 1
+    ARQUETIPOS["items"].append({
+        "id": a["id"], "nombre": a["nombre"], "frase": a["frase"], "campo": a["campo"],
+        "graduados": len(ids), "pct": round(100 * len(ids) / BASE_ARQ, 1),
+        "solo_esta": int(sum(len(l) == 0 for l in otras)), "combina_con": dict(sorted(combina.items(), key=lambda kv: -kv[1])),
+        "sectores": [{"sector": s, "graduados": int(n)} for s, n in sect.items()],
+        "cargos": [{"cargo": c, "graduados": int(n)} for c, n in cargos.items() if c in a["cargos_clave"] or n >= K],
+        "empleadores": [{"nombre": NOMBRE_ORG[k], "graduados": int(n)} for k, n in emp.head(6).items()],
+        "cohortes": {k: int(v) for k, v in coh.items()}, "exterior": int(ext),
+        "vinculo": {k: int(v) for k, v in vin.items()},
+        "competencias": [{"competencia": c, "fuente": f} for c, f in a["competencias"]],
+    })
+ARQUETIPOS["solapamiento"] = {"dos_o_mas_caminos": int((por_grad.map(len) > 1).sum()), "un_solo_camino": int((por_grad.map(len) == 1).sum())}
+
 salida = {
     "generado": time.strftime("%Y-%m-%dT%H:%M:%S"),
     "programa": "Música · Universidad EAFIT",
@@ -310,6 +388,7 @@ salida = {
     "grupos": [{"id": g, "nombre": n, "colorClaro": a, "colorOscuro": b} for g, n, a, b in GRUPOS],
     "sector_datos": sector_datos,
     "cargo_datos": cargo_datos,
+    "arquetipos": ARQUETIPOS,
 }
 args.salida.parent.mkdir(parents=True, exist_ok=True)
 args.salida.write_text("// Generado por _build_data.py — datos agregados; no editar a mano.\nconst MUSICA_DATA = " + json.dumps(salida, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
