@@ -66,6 +66,9 @@ SECTORES = [
          competencias=["Producción y tecnología de sonido", "Derechos de autor y gestión de derechos", "Criterio técnico y empresarial"],
          ojo="Algunos roles (A&R, regalías) requieren formación específica adicional."),
 ]
+# Orden de presentación: producción musical en tercer lugar, entre gestión cultural y orquestas
+ORDEN = ["educacion", "eventos", "produccion", "orquestas", "audiovisual", "videojuegos", "musicoterapia"]
+SECTORES.sort(key=lambda s: ORDEN.index(s["id"]))
 SEC_POR_NOMBRE = {s["nombre"]: s for s in SECTORES}
 
 
@@ -163,6 +166,8 @@ for r in emp.itertuples(index=False):
     filas.append({"organizacion": org, "sector": s["id"], "lugar": lugar, "ambito": ambito(lugar), "tipo": tipo,
                   "oportunidad": oportunidad(s["id"], tipo, org), "porque": s["porque"], "evidencia": ev,
                   "norma": LEY_SECTOR.get(s["id"], "")})
+
+filas.sort(key=lambda f: ORDEN.index(f["sector"]))   # lista de organizaciones en el mismo orden de sectores (estable dentro de cada sector)
 
 LEYES = [
     {"ley": "Ley 2615 de 2026, Ley de la música", "sector": "Orquestas, educación y eventos en vivo", "que": "Crea el Fondo Cuenta Especial del Sector de la Música (mínimo 40 % para artistas no masivos) y el Consejo Nacional de Música", "estado": "Vigente desde el 29 jul 2026; sin reglamentar"},

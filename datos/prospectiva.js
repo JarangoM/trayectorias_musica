@@ -1,6 +1,6 @@
 // Generado por _build_prospectiva.py — no editar a mano.
 const PROSPECTIVA = {
- "generado": "2026-12-10T10:15:00",
+ "generado": "2026-12-10T10:42:32",
  "fuente": "Informe «Mercado laboral para egresados de Música EAFIT» (fuentes consultadas hasta el 23 de noviembre de 2026) y mapeo de organizaciones del sector musical.",
  "sectores": [
   {
@@ -40,6 +40,25 @@ const PROSPECTIVA = {
    ],
    "ojo": "Amplía las salidas frente a un mercado de interpretación altamente competitivo.",
    "organizaciones": 16
+  },
+  {
+   "id": "produccion",
+   "nombre": "Producción musical, estudios y sellos discográficos",
+   "hoy": "Industria musical y de entretenimiento",
+   "estado": "En crecimiento",
+   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
+   "oportunidades": [
+    "Composición comercial, arreglos y dirección musical de espectáculos",
+    "Ingeniería de mezcla, producción de beats y diseño sonoro",
+    "A&R, mercadeo musical y gestión de catálogos, regalías y derechos"
+   ],
+   "competencias": [
+    "Producción y tecnología de sonido",
+    "Derechos de autor y gestión de derechos",
+    "Criterio técnico y empresarial"
+   ],
+   "ojo": "Algunos roles (A&R, regalías) requieren formación específica adicional.",
+   "organizaciones": 10
   },
   {
    "id": "orquestas",
@@ -115,25 +134,6 @@ const PROSPECTIVA = {
     "Empatía y sensibilidad musical"
    ],
    "ojo": "El ejercicio clínico exige posgrado especializado y habilitación profesional.",
-   "organizaciones": 10
-  },
-  {
-   "id": "produccion",
-   "nombre": "Producción musical, estudios y sellos discográficos",
-   "hoy": "Industria musical y de entretenimiento",
-   "estado": "En crecimiento",
-   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
-   "oportunidades": [
-    "Composición comercial, arreglos y dirección musical de espectáculos",
-    "Ingeniería de mezcla, producción de beats y diseño sonoro",
-    "A&R, mercadeo musical y gestión de catálogos, regalías y derechos"
-   ],
-   "competencias": [
-    "Producción y tecnología de sonido",
-    "Derechos de autor y gestión de derechos",
-    "Criterio técnico y empresarial"
-   ],
-   "ojo": "Algunos roles (A&R, regalías) requieren formación específica adicional.",
    "organizaciones": 10
   }
  ],
@@ -359,6 +359,182 @@ const PROSPECTIVA = {
    "norma": "Ley 1493 de 2011: la contribución sobre la boletería financia convocatorias culturales municipales."
   },
   {
+   "organizacion": "Breakfast Live (BeatHub Entertainment)",
+   "sector": "eventos",
+   "lugar": "Medellín, Colombia",
+   "ambito": "Medellín y Antioquia",
+   "tipo": "Promotora de conciertos y entretenimiento en vivo",
+   "oportunidad": "Producción técnica y logística de espectáculos, programación artística y gestión de artistas.",
+   "porque": "El mercado de eventos en vivo gana complejidad técnica y comercial y necesita perfiles que entiendan el lenguaje musical y dominen la planeación, los montajes y la relación con promotores, recintos y públicos. El auge de festivales y promotoras locales de música urbana y electrónica amplía el horizonte.",
+   "evidencia": "",
+   "norma": "Ley 1493 de 2011: la contribución sobre la boletería financia convocatorias culturales municipales."
+  },
+  {
+   "organizacion": "Festival La Solar (Breakfast Live)",
+   "sector": "eventos",
+   "lugar": "Medellín, Colombia",
+   "ambito": "Medellín y Antioquia",
+   "tipo": "Festival masivo de música urbana, latina y electrónica",
+   "oportunidad": "Curaduría, programación y producción técnica de festivales; circulación para artistas.",
+   "porque": "El mercado de eventos en vivo gana complejidad técnica y comercial y necesita perfiles que entiendan el lenguaje musical y dominen la planeación, los montajes y la relación con promotores, recintos y públicos. El auge de festivales y promotoras locales de música urbana y electrónica amplía el horizonte.",
+   "evidencia": "",
+   "norma": "Ley 1493 de 2011: la contribución sobre la boletería financia convocatorias culturales municipales."
+  },
+  {
+   "organizacion": "Festival Ritvales (Breakfast Live)",
+   "sector": "eventos",
+   "lugar": "Medellín, Colombia",
+   "ambito": "Medellín y Antioquia",
+   "tipo": "Festival masivo de música electrónica",
+   "oportunidad": "Curaduría, programación y producción técnica de festivales; circulación para artistas.",
+   "porque": "El mercado de eventos en vivo gana complejidad técnica y comercial y necesita perfiles que entiendan el lenguaje musical y dominen la planeación, los montajes y la relación con promotores, recintos y públicos. El auge de festivales y promotoras locales de música urbana y electrónica amplía el horizonte.",
+   "evidencia": "",
+   "norma": "Ley 1493 de 2011: la contribución sobre la boletería financia convocatorias culturales municipales."
+  },
+  {
+   "organizacion": "MedellinStyle",
+   "sector": "eventos",
+   "lugar": "Medellín, Colombia",
+   "ambito": "Medellín y Antioquia",
+   "tipo": "Promotora y colectivo de eventos de música electrónica",
+   "oportunidad": "Producción técnica y logística de espectáculos, programación artística y gestión de artistas.",
+   "porque": "El mercado de eventos en vivo gana complejidad técnica y comercial y necesita perfiles que entiendan el lenguaje musical y dominen la planeación, los montajes y la relación con promotores, recintos y públicos. El auge de festivales y promotoras locales de música urbana y electrónica amplía el horizonte.",
+   "evidencia": "",
+   "norma": "Ley 1493 de 2011: la contribución sobre la boletería financia convocatorias culturales municipales."
+  },
+  {
+   "organizacion": "Circulart",
+   "sector": "eventos",
+   "lugar": "Medellín, Colombia",
+   "ambito": "Medellín y Antioquia",
+   "tipo": "Mercado cultural y plataforma de negocios de la industria musical",
+   "oportunidad": "Circulación, gestión de catálogos y relación con la industria musical.",
+   "porque": "El mercado de eventos en vivo gana complejidad técnica y comercial y necesita perfiles que entiendan el lenguaje musical y dominen la planeación, los montajes y la relación con promotores, recintos y públicos. El auge de festivales y promotoras locales de música urbana y electrónica amplía el horizonte.",
+   "evidencia": "",
+   "norma": "Ley 1493 de 2011: la contribución sobre la boletería financia convocatorias culturales municipales."
+  },
+  {
+   "organizacion": "Feria de las Flores (Alcaldía de Medellín)",
+   "sector": "eventos",
+   "lugar": "Medellín, Colombia",
+   "ambito": "Medellín y Antioquia",
+   "tipo": "Evento de ciudad con programación de música popular, tropical y urbana",
+   "oportunidad": "Curaduría, programación y producción técnica de festivales; circulación para artistas.",
+   "porque": "El mercado de eventos en vivo gana complejidad técnica y comercial y necesita perfiles que entiendan el lenguaje musical y dominen la planeación, los montajes y la relación con promotores, recintos y públicos. El auge de festivales y promotoras locales de música urbana y electrónica amplía el horizonte.",
+   "evidencia": "",
+   "norma": "Ley 1493 de 2011: la contribución sobre la boletería financia convocatorias culturales municipales."
+  },
+  {
+   "organizacion": "La Industria Inc",
+   "sector": "produccion",
+   "lugar": "Medellín, Colombia",
+   "ambito": "Medellín y Antioquia",
+   "tipo": "Sello discográfico, management y estudio (urbano y popular)",
+   "oportunidad": "A&R, producción y arreglos, gestión de catálogos, regalías y derechos.",
+   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
+   "evidencia": "",
+   "norma": ""
+  },
+  {
+   "organizacion": "Infinity Music",
+   "sector": "produccion",
+   "lugar": "Medellín, Colombia",
+   "ambito": "Medellín y Antioquia",
+   "tipo": "Estudio de grabación y producción musical (género urbano)",
+   "oportunidad": "Ingeniería de mezcla, producción de beats, grabación y diseño sonoro.",
+   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
+   "evidencia": "",
+   "norma": ""
+  },
+  {
+   "organizacion": "Codiscos",
+   "sector": "produccion",
+   "lugar": "Medellín, Colombia",
+   "ambito": "Medellín y Antioquia",
+   "tipo": "Sello discográfico, editorial y estudios de grabación",
+   "oportunidad": "A&R, producción y arreglos, gestión de catálogos, regalías y derechos.",
+   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
+   "evidencia": "",
+   "norma": ""
+  },
+  {
+   "organizacion": "Discos Fuentes",
+   "sector": "produccion",
+   "lugar": "Medellín, Colombia",
+   "ambito": "Medellín y Antioquia",
+   "tipo": "Sello discográfico, editora (Edimúsica) y estudios de grabación",
+   "oportunidad": "A&R, producción y arreglos, gestión de catálogos, regalías y derechos.",
+   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
+   "evidencia": "",
+   "norma": ""
+  },
+  {
+   "organizacion": "Mano de Obra Music",
+   "sector": "produccion",
+   "lugar": "Medellín, Colombia",
+   "ambito": "Medellín y Antioquia",
+   "tipo": "Sello discográfico y management (música popular y vallenato)",
+   "oportunidad": "A&R, producción y arreglos, gestión de catálogos, regalías y derechos.",
+   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
+   "evidencia": "",
+   "norma": ""
+  },
+  {
+   "organizacion": "Merlín Producciones",
+   "sector": "produccion",
+   "lugar": "Medellín, Colombia",
+   "ambito": "Medellín y Antioquia",
+   "tipo": "Productora musical, audiovisual y estudio de grabación",
+   "oportunidad": "Ingeniería de mezcla, producción de beats, grabación y diseño sonoro.",
+   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
+   "evidencia": "",
+   "norma": ""
+  },
+  {
+   "organizacion": "LAI Music",
+   "sector": "produccion",
+   "lugar": "Envigado / Medellín, Colombia",
+   "ambito": "Medellín y Antioquia",
+   "tipo": "Productora musical y sello discográfico independiente",
+   "oportunidad": "A&R, producción y arreglos, gestión de catálogos, regalías y derechos.",
+   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
+   "evidencia": "",
+   "norma": ""
+  },
+  {
+   "organizacion": "Wayti Records",
+   "sector": "produccion",
+   "lugar": "Medellín, Colombia",
+   "ambito": "Medellín y Antioquia",
+   "tipo": "Sello discográfico y estudios de grabación",
+   "oportunidad": "A&R, producción y arreglos, gestión de catálogos, regalías y derechos.",
+   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
+   "evidencia": "",
+   "norma": ""
+  },
+  {
+   "organizacion": "Natural Estudio",
+   "sector": "produccion",
+   "lugar": "Medellín, Colombia",
+   "ambito": "Medellín y Antioquia",
+   "tipo": "Estudio de grabación y producción de beats urbanos",
+   "oportunidad": "Ingeniería de mezcla, producción de beats, grabación y diseño sonoro.",
+   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
+   "evidencia": "",
+   "norma": ""
+  },
+  {
+   "organizacion": "Medellín Music Lab (Fundación Vibra en Alta)",
+   "sector": "produccion",
+   "lugar": "Medellín, Colombia",
+   "ambito": "Medellín y Antioquia",
+   "tipo": "Estudio de grabación público y programa de desarrollo artístico",
+   "oportunidad": "Estudio público y programa de desarrollo artístico: producción y acompañamiento a artistas.",
+   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
+   "evidencia": "Programa público de la Alcaldía de Medellín.",
+   "norma": ""
+  },
+  {
    "organizacion": "Orquesta Filarmónica de Bogotá",
    "sector": "orquestas",
    "lugar": "Bogotá, Colombia",
@@ -574,6 +750,17 @@ const PROSPECTIVA = {
    "ambito": "Internacional",
    "tipo": "Plataforma de streaming",
    "oportunidad": "Música original, supervisión y musicalización para producciones grabadas en Colombia.",
+   "porque": "Productoras, canales y plataformas demandan cada vez más música original y diseño sonoro, con la expansión de series, cine, documentales y streaming producidos o grabados en Colombia.",
+   "evidencia": "",
+   "norma": "Ley 814 de 2003 y Decreto 0876 de 2026: incentivo tributario al cine; la música entra en la producción."
+  },
+  {
+   "organizacion": "36 Grados (Treinta&Seis)",
+   "sector": "audiovisual",
+   "lugar": "Medellín, Colombia (sede también en Miami)",
+   "ambito": "Medellín y Antioquia",
+   "tipo": "Productora de videoclips y contenido musical",
+   "oportunidad": "Producción musical y audiovisual de videoclips y contenido musical.",
    "porque": "Productoras, canales y plataformas demandan cada vez más música original y diseño sonoro, con la expansión de series, cine, documentales y streaming producidos o grabados en Colombia.",
    "evidencia": "",
    "norma": "Ley 814 de 2003 y Decreto 0876 de 2026: incentivo tributario al cine; la música entra en la producción."
@@ -797,193 +984,6 @@ const PROSPECTIVA = {
    "porque": "Conecta la práctica musical con la salud, el acompañamiento terapéutico y el bienestar integral; tiene creciente reconocimiento institucional y clínico.",
    "evidencia": "",
    "norma": ""
-  },
-  {
-   "organizacion": "La Industria Inc",
-   "sector": "produccion",
-   "lugar": "Medellín, Colombia",
-   "ambito": "Medellín y Antioquia",
-   "tipo": "Sello discográfico, management y estudio (urbano y popular)",
-   "oportunidad": "A&R, producción y arreglos, gestión de catálogos, regalías y derechos.",
-   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
-   "evidencia": "",
-   "norma": ""
-  },
-  {
-   "organizacion": "Infinity Music",
-   "sector": "produccion",
-   "lugar": "Medellín, Colombia",
-   "ambito": "Medellín y Antioquia",
-   "tipo": "Estudio de grabación y producción musical (género urbano)",
-   "oportunidad": "Ingeniería de mezcla, producción de beats, grabación y diseño sonoro.",
-   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
-   "evidencia": "",
-   "norma": ""
-  },
-  {
-   "organizacion": "Codiscos",
-   "sector": "produccion",
-   "lugar": "Medellín, Colombia",
-   "ambito": "Medellín y Antioquia",
-   "tipo": "Sello discográfico, editorial y estudios de grabación",
-   "oportunidad": "A&R, producción y arreglos, gestión de catálogos, regalías y derechos.",
-   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
-   "evidencia": "",
-   "norma": ""
-  },
-  {
-   "organizacion": "Discos Fuentes",
-   "sector": "produccion",
-   "lugar": "Medellín, Colombia",
-   "ambito": "Medellín y Antioquia",
-   "tipo": "Sello discográfico, editora (Edimúsica) y estudios de grabación",
-   "oportunidad": "A&R, producción y arreglos, gestión de catálogos, regalías y derechos.",
-   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
-   "evidencia": "",
-   "norma": ""
-  },
-  {
-   "organizacion": "Mano de Obra Music",
-   "sector": "produccion",
-   "lugar": "Medellín, Colombia",
-   "ambito": "Medellín y Antioquia",
-   "tipo": "Sello discográfico y management (música popular y vallenato)",
-   "oportunidad": "A&R, producción y arreglos, gestión de catálogos, regalías y derechos.",
-   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
-   "evidencia": "",
-   "norma": ""
-  },
-  {
-   "organizacion": "Merlín Producciones",
-   "sector": "produccion",
-   "lugar": "Medellín, Colombia",
-   "ambito": "Medellín y Antioquia",
-   "tipo": "Productora musical, audiovisual y estudio de grabación",
-   "oportunidad": "Ingeniería de mezcla, producción de beats, grabación y diseño sonoro.",
-   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
-   "evidencia": "",
-   "norma": ""
-  },
-  {
-   "organizacion": "LAI Music",
-   "sector": "produccion",
-   "lugar": "Envigado / Medellín, Colombia",
-   "ambito": "Medellín y Antioquia",
-   "tipo": "Productora musical y sello discográfico independiente",
-   "oportunidad": "A&R, producción y arreglos, gestión de catálogos, regalías y derechos.",
-   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
-   "evidencia": "",
-   "norma": ""
-  },
-  {
-   "organizacion": "Wayti Records",
-   "sector": "produccion",
-   "lugar": "Medellín, Colombia",
-   "ambito": "Medellín y Antioquia",
-   "tipo": "Sello discográfico y estudios de grabación",
-   "oportunidad": "A&R, producción y arreglos, gestión de catálogos, regalías y derechos.",
-   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
-   "evidencia": "",
-   "norma": ""
-  },
-  {
-   "organizacion": "Natural Estudio",
-   "sector": "produccion",
-   "lugar": "Medellín, Colombia",
-   "ambito": "Medellín y Antioquia",
-   "tipo": "Estudio de grabación y producción de beats urbanos",
-   "oportunidad": "Ingeniería de mezcla, producción de beats, grabación y diseño sonoro.",
-   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
-   "evidencia": "",
-   "norma": ""
-  },
-  {
-   "organizacion": "Medellín Music Lab (Fundación Vibra en Alta)",
-   "sector": "produccion",
-   "lugar": "Medellín, Colombia",
-   "ambito": "Medellín y Antioquia",
-   "tipo": "Estudio de grabación público y programa de desarrollo artístico",
-   "oportunidad": "Estudio público y programa de desarrollo artístico: producción y acompañamiento a artistas.",
-   "porque": "Medellín se consolida como nodo exportador de música en América Latina; el ecosistema de músicas populares y comerciales (urbano, electrónico, popular) tiene una demanda dinámica y creciente, mientras orquestas y academia ofrecen plazas acotadas.",
-   "evidencia": "Programa público de la Alcaldía de Medellín.",
-   "norma": ""
-  },
-  {
-   "organizacion": "Breakfast Live (BeatHub Entertainment)",
-   "sector": "eventos",
-   "lugar": "Medellín, Colombia",
-   "ambito": "Medellín y Antioquia",
-   "tipo": "Promotora de conciertos y entretenimiento en vivo",
-   "oportunidad": "Producción técnica y logística de espectáculos, programación artística y gestión de artistas.",
-   "porque": "El mercado de eventos en vivo gana complejidad técnica y comercial y necesita perfiles que entiendan el lenguaje musical y dominen la planeación, los montajes y la relación con promotores, recintos y públicos. El auge de festivales y promotoras locales de música urbana y electrónica amplía el horizonte.",
-   "evidencia": "",
-   "norma": "Ley 1493 de 2011: la contribución sobre la boletería financia convocatorias culturales municipales."
-  },
-  {
-   "organizacion": "Festival La Solar (Breakfast Live)",
-   "sector": "eventos",
-   "lugar": "Medellín, Colombia",
-   "ambito": "Medellín y Antioquia",
-   "tipo": "Festival masivo de música urbana, latina y electrónica",
-   "oportunidad": "Curaduría, programación y producción técnica de festivales; circulación para artistas.",
-   "porque": "El mercado de eventos en vivo gana complejidad técnica y comercial y necesita perfiles que entiendan el lenguaje musical y dominen la planeación, los montajes y la relación con promotores, recintos y públicos. El auge de festivales y promotoras locales de música urbana y electrónica amplía el horizonte.",
-   "evidencia": "",
-   "norma": "Ley 1493 de 2011: la contribución sobre la boletería financia convocatorias culturales municipales."
-  },
-  {
-   "organizacion": "Festival Ritvales (Breakfast Live)",
-   "sector": "eventos",
-   "lugar": "Medellín, Colombia",
-   "ambito": "Medellín y Antioquia",
-   "tipo": "Festival masivo de música electrónica",
-   "oportunidad": "Curaduría, programación y producción técnica de festivales; circulación para artistas.",
-   "porque": "El mercado de eventos en vivo gana complejidad técnica y comercial y necesita perfiles que entiendan el lenguaje musical y dominen la planeación, los montajes y la relación con promotores, recintos y públicos. El auge de festivales y promotoras locales de música urbana y electrónica amplía el horizonte.",
-   "evidencia": "",
-   "norma": "Ley 1493 de 2011: la contribución sobre la boletería financia convocatorias culturales municipales."
-  },
-  {
-   "organizacion": "MedellinStyle",
-   "sector": "eventos",
-   "lugar": "Medellín, Colombia",
-   "ambito": "Medellín y Antioquia",
-   "tipo": "Promotora y colectivo de eventos de música electrónica",
-   "oportunidad": "Producción técnica y logística de espectáculos, programación artística y gestión de artistas.",
-   "porque": "El mercado de eventos en vivo gana complejidad técnica y comercial y necesita perfiles que entiendan el lenguaje musical y dominen la planeación, los montajes y la relación con promotores, recintos y públicos. El auge de festivales y promotoras locales de música urbana y electrónica amplía el horizonte.",
-   "evidencia": "",
-   "norma": "Ley 1493 de 2011: la contribución sobre la boletería financia convocatorias culturales municipales."
-  },
-  {
-   "organizacion": "Circulart",
-   "sector": "eventos",
-   "lugar": "Medellín, Colombia",
-   "ambito": "Medellín y Antioquia",
-   "tipo": "Mercado cultural y plataforma de negocios de la industria musical",
-   "oportunidad": "Circulación, gestión de catálogos y relación con la industria musical.",
-   "porque": "El mercado de eventos en vivo gana complejidad técnica y comercial y necesita perfiles que entiendan el lenguaje musical y dominen la planeación, los montajes y la relación con promotores, recintos y públicos. El auge de festivales y promotoras locales de música urbana y electrónica amplía el horizonte.",
-   "evidencia": "",
-   "norma": "Ley 1493 de 2011: la contribución sobre la boletería financia convocatorias culturales municipales."
-  },
-  {
-   "organizacion": "Feria de las Flores (Alcaldía de Medellín)",
-   "sector": "eventos",
-   "lugar": "Medellín, Colombia",
-   "ambito": "Medellín y Antioquia",
-   "tipo": "Evento de ciudad con programación de música popular, tropical y urbana",
-   "oportunidad": "Curaduría, programación y producción técnica de festivales; circulación para artistas.",
-   "porque": "El mercado de eventos en vivo gana complejidad técnica y comercial y necesita perfiles que entiendan el lenguaje musical y dominen la planeación, los montajes y la relación con promotores, recintos y públicos. El auge de festivales y promotoras locales de música urbana y electrónica amplía el horizonte.",
-   "evidencia": "",
-   "norma": "Ley 1493 de 2011: la contribución sobre la boletería financia convocatorias culturales municipales."
-  },
-  {
-   "organizacion": "36 Grados (Treinta&Seis)",
-   "sector": "audiovisual",
-   "lugar": "Medellín, Colombia (sede también en Miami)",
-   "ambito": "Medellín y Antioquia",
-   "tipo": "Productora de videoclips y contenido musical",
-   "oportunidad": "Producción musical y audiovisual de videoclips y contenido musical.",
-   "porque": "Productoras, canales y plataformas demandan cada vez más música original y diseño sonoro, con la expansión de series, cine, documentales y streaming producidos o grabados en Colombia.",
-   "evidencia": "",
-   "norma": "Ley 814 de 2003 y Decreto 0876 de 2026: incentivo tributario al cine; la música entra en la producción."
   }
  ],
  "leyes": [
