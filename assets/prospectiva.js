@@ -32,15 +32,22 @@
     return it ? `${it.grad} graduados con experiencia registrada en «${s.hoy}»` : "";
   }
 
+  // Panel lateral: por qué cada sector es una buena oportunidad (todos, o el sector elegido con su detalle)
   function info() {
-    const box = $("sector-info");
-    if (!est.sector) { box.hidden = true; return; }
-    const s = SEC[est.sector], h = hoy(s);
-    box.hidden = false;
-    box.innerHTML = `<div class="tarjeta" style="border-top:5px solid ${s.color}"><h2>${esc(s.nombre)}</h2><p class="preg"><span class="pastilla" style="background:${s.color}">${esc(s.estado)}</span> · ${s.organizaciones} organizaciones${h ? " · Hoy: " + esc(h) : ""}</p>
-        <p style="margin:0;font-size:.9rem"><strong>Por qué es una oportunidad.</strong> ${esc(s.porque)}</p><p class="nota">${esc(s.ojo)}</p></div>
-      <div class="tarjeta azul"><h3>Oportunidades a futuro</h3><ul class="lista-s">${s.oportunidades.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
-        <h3 style="margin-top:12px">Competencias que pide el sector</h3><ul class="lista-s">${s.competencias.map((o) => `<li>${esc(o)}</li>`).join("")}</ul></div>`;
+    const box = $("justif"), lista = est.sector ? [SEC[est.sector]] : P.sectores.map((s) => SEC[s.id]);
+    box.innerHTML = `<h2>Por qué son una buena oportunidad</h2><p class="preg">${est.sector ? "Sector elegido" : "Haz clic en un sector para filtrar la lista"}, según el informe de mercado laboral.</p>` +
+      lista.map((s) => {
+        const h = hoy(s);
+        return `<div class="s" style="--c:${s.color}"><button type="button" data-s="${esc(s.id)}">${esc(s.nombre)}</button>
+          <div class="meta" style="font-size:.76rem;color:var(--tenue)">${esc(s.estado)} · ${s.organizaciones} organizaciones${h ? " · Hoy: " + esc(h) : ""}</div>
+          <p>${esc(s.porque)}</p>` +
+          (est.sector ? `<p style="margin-top:8px"><strong>Oportunidades a futuro</strong></p><ul class="lista-s">${s.oportunidades.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
+            <p style="margin-top:8px"><strong>Competencias que pide el sector</strong></p><ul class="lista-s">${s.competencias.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>` : "") +
+          `<p class="ojo">${esc(s.ojo)}</p></div>`;
+      }).join("") + (est.sector ? '<button type="button" class="chip" id="ver-todos-s">Ver todos los sectores</button>' : "");
+    box.querySelectorAll("button[data-s]").forEach((b) => b.addEventListener("click", () => { est.sector = b.dataset.s; $("f-sector").value = est.sector; dibujar(); }));
+    const vt = $("ver-todos-s");
+    if (vt) vt.addEventListener("click", () => { est.sector = ""; $("f-sector").value = ""; dibujar(); });
   }
 
   function lista() {
@@ -55,9 +62,7 @@
         <div class="meta">${esc(e.tipo)} · ${esc(e.lugar)}</div>
         <div><span class="pastilla" style="background:${s.color}">${esc(s.nombre)}</span></div>
         <span class="et">Oportunidad para un graduado</span><p>${esc(e.oportunidad)}</p>
-        <span class="et">Por qué es una buena oportunidad</span><p>${esc(e.porque)}</p>
         ${e.evidencia ? `<div class="ev${ojo ? " ojo" : ""}">${esc(e.evidencia)}</div>` : ""}
-        ${e.norma ? `<div class="meta">Marco normativo: ${esc(e.norma)}</div>` : ""}
       </article>`;
     }).join("") : '<p class="nota">Ninguna organización cumple los filtros.</p>';
   }
@@ -72,6 +77,6 @@
   $("leyes").innerHTML = `<div class="scroll-x"><table class="tabla"><thead><tr><th>Ley</th><th>Sector</th><th>Qué hace</th><th>Estado</th></tr></thead><tbody>` +
     P.leyes.map((x) => `<tr><td>${esc(x.ley)}</td><td>${esc(x.sector)}</td><td>${esc(x.que)}</td><td>${esc(x.estado)}</td></tr>`).join("") + "</tbody></table></div>";
   $("mercados").innerHTML = P.mercados.map((x) => `<p style="margin:0 0 10px;font-size:.88rem"><strong>${esc(x.mercado)}.</strong> ${esc(x.lectura)}</p>`).join("");
-  $("pie").textContent = `Fuente: ${P.fuente} La oportunidad de cada organización se deduce del sector y del tipo de organización; la evidencia puntual, cuando existe, viene del informe. No es una lista de vacantes.`;
+  $("pie").textContent = `Fuente: ${P.fuente} La justificación de cada sector viene del informe; la oportunidad de cada organización se deduce del sector y del tipo de organización; la evidencia puntual, cuando existe, viene del informe. No es una lista de vacantes.`;
   dibujar();
 })();

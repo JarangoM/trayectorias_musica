@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/dashboard.css?v=202612101800">
+<link rel="stylesheet" href="assets/dashboard.css?v=202612101900">
 <style>
   .orgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
   .org { background: var(--panel); border: 1px solid var(--borde); border-radius: 14px; padding: 14px 16px; border-top: 5px solid var(--c); display: flex; flex-direction: column; gap: 6px; }
@@ -21,8 +21,17 @@
   .barra-f label { display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 4px; }
   .barra-f select, .barra-f input[type=search] { font: inherit; padding: 8px 12px; border: 1px solid var(--borde); border-radius: 9px; background: #fff; min-width: 220px; }
   .conteo { font-size: 0.9rem; color: var(--tenue); margin: 0 0 10px; }
-  .sector-box { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; }
-  @media (max-width: 900px) { .sector-box { grid-template-columns: minmax(0, 1fr); } .barra-f select, .barra-f input[type=search] { min-width: 0; width: 100%; } .barra-f > div { width: 100%; } }
+  .lista-just { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+  .just { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+  .just h2 { font-size: 1.1rem; }
+  .just .s { border-left: 4px solid var(--c); padding: 4px 0 4px 10px; margin: 12px 0; }
+  .just .s button { font: inherit; font-family: var(--serif); font-weight: 600; color: var(--navy); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; font-size: 0.95rem; }
+  .just .s button:hover { text-decoration: underline; }
+  .just .s p { margin: 4px 0 0; font-size: 0.84rem; }
+  .just .s .ojo { color: var(--tenue); font-size: 0.78rem; }
+  .orgs { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important; }
+  @media (max-width: 1100px) { .lista-just { grid-template-columns: minmax(0, 1fr); } .just { position: static; max-height: none; } }
+  @media (max-width: 900px) { .barra-f select, .barra-f input[type=search] { min-width: 0; width: 100%; } .barra-f > div { width: 100%; } }
   .lista-s { margin: 4px 0 0; padding-left: 18px; font-size: 0.88rem; }
   .lista-s li { margin: 4px 0; }
 </style>
@@ -59,9 +68,10 @@
     <button type="button" class="chip" id="f-limpiar">Limpiar filtros</button>
   </div>
 
-  <section id="sector-info" class="sector-box" hidden></section>
-  <p class="conteo" id="conteo"></p>
-  <section class="orgs" id="orgs" aria-live="polite"></section>
+  <div class="lista-just">
+    <div><p class="conteo" id="conteo"></p><section class="orgs" id="orgs" aria-live="polite"></section></div>
+    <aside class="tarjeta azul just" id="justif" aria-label="Por qué son una buena oportunidad"></aside>
+  </div>
 
   <section class="seccion">
     <div class="rejilla g-2">
@@ -71,8 +81,8 @@
   </section>
   <footer class="pie"><p id="pie"></p></footer>
 </main>
-<script src="datos/musica_datos.js?v=202612101800"></script>
-<script src="datos/prospectiva.js?v=202612101800"></script>
-<script src="assets/prospectiva.js?v=202612101800"></script>
+<script src="datos/musica_datos.js?v=202612101900"></script>
+<script src="datos/prospectiva.js?v=202612101900"></script>
+<script src="assets/prospectiva.js?v=202612101900"></script>
 </body>
 </html>
