@@ -277,7 +277,23 @@
     ].filter(Boolean).map((x) => `<li style="margin:6px 0">${x}</li>`).join("") + `</ul>`;
   }
 
-  function dibujar() { chips("ctrl-unidad", UNI, estado.unidad, (id) => { estado.unidad = id; dibujar(); }); kpis(); resumen(); caracterizacion(); sectores(); campos(); cargos(); empleadores(); }
+  // ── sectores prospectivos (informe de mercado laboral) ──
+  function prospectiva() {
+    if (typeof PROSPECTIVA === "undefined") return;
+    const P = PROSPECTIVA, COLS = ["#0b2559", "#1b5fb4", "#4a90db", "#2f6f9f", "#6b7f9e", "#3e86d6", "#123a80"];
+    $("prosp").innerHTML = P.sectores.map((s, i) => {
+      const it = s.hoy ? SD().items.find((x) => x.sector === s.hoy) : null;
+      const hoyTxt = it ? `Hoy: <strong>${f(it.grad)}</strong> graduados con experiencia en «${esc(s.hoy)}»` : `Hoy: ${esc(s.ojo)}`;
+      const ej = P.empresas.filter((e) => e.sector === s.id).slice(0, 4).map((e) => esc(e.organizacion.replace(/\s*\(.*\)$/, ""))).join(" · ");
+      return `<div class="tarjeta prosp" style="--c:${COLS[i % COLS.length]}"><span class="est">${esc(s.estado)}</span><h3>${esc(s.nombre)}</h3>
+        <p class="preg" style="color:var(--texto);margin:6px 0 0">${esc(s.porque)}</p>
+        <ul>${s.oportunidades.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
+        <div class="hoy">${hoyTxt}</div><div class="orgs-m">Ej.: ${ej}</div><div class="esp"></div>
+        <a class="boton" href="prospectiva.html?sector=${encodeURIComponent(s.id)}">Ver las ${s.organizaciones} organizaciones →</a></div>`;
+    }).join("");
+  }
+
+  function dibujar() { chips("ctrl-unidad", UNI, estado.unidad, (id) => { estado.unidad = id; dibujar(); }); kpis(); resumen(); caracterizacion(); sectores(); campos(); cargos(); empleadores(); prospectiva(); }
 
   // ── arranque ──
   const sel = $("f-coh");

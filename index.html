@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/dashboard.css?v=202612101500">
+<link rel="stylesheet" href="assets/dashboard.css?v=202612101800">
 </head>
 <body>
 <aside class="lateral">
@@ -21,6 +21,8 @@
     <a href="#campos">Campos funcionales</a>
     <a href="#cargos">Tipos de cargos</a>
     <a href="#empleadores">Principales empleadores</a>
+    <a href="#prospectiva">Sectores prospectivos</a>
+    <a href="prospectiva.html">Organizaciones con oportunidades</a>
     <a href="#fuentes">Fuentes y metodología</a>
   </nav>
   <div class="pie-l"><strong>Música</strong>Trayectorias de graduados<br><span id="periodo-lateral"></span></div>
@@ -118,17 +120,25 @@
     </div>
   </section>
 
+  <section id="prospectiva" class="seccion">
+    <h2>Sectores prospectivos</h2>
+    <p class="lead">Sectores con oportunidades a futuro para los graduados de Música, según el informe de mercado laboral: por qué son una oportunidad, qué roles se abren y qué organizaciones los representan. Junto a cada sector se indica cuántos graduados ya trabajan hoy en él, según las trayectorias registradas.</p>
+    <div class="rejilla g-3e" id="prosp"></div>
+    <a class="boton" href="prospectiva.html">Ver todas las organizaciones con filtros →</a>
+  </section>
+
   <section id="fuentes" class="seccion">
     <h2>Fuentes y metodología</h2>
     <div class="rejilla g-2e">
       <div class="tarjeta"><h3>Fuentes</h3><p class="preg" style="color:var(--texto)">Listado administrativo de grados del programa; registros administrativos (PILA, SECOP y cotizaciones a Comfama); información pública en la web (perfiles profesionales, prensa y repositorios) y una encuesta a graduados.</p></div>
-      <div class="tarjeta"><h3>Protección de datos y alcance</h3><p class="preg" style="color:var(--texto)">Solo se publican conteos agregados (Ley 1581 de 2012). Un empleador o un cargo aparece solo si lo comparten 2 o más graduados. Las cifras describen los registros encontrados, no el mercado laboral completo; la investigación no mide ingresos ni estabilidad.</p></div>
+      <div class="tarjeta"><h3>Protección de datos y alcance</h3><p class="preg" style="color:var(--texto)">Solo se publican conteos agregados (Ley 1581 de 2012). Los sectores prospectivos y sus organizaciones provienen del informe «Mercado laboral para egresados de Música EAFIT» y del mapeo de organizaciones del sector; no son vacantes. Un empleador o un cargo aparece solo si lo comparten 2 o más graduados. Las cifras describen los registros encontrados, no el mercado laboral completo; la investigación no mide ingresos ni estabilidad.</p></div>
     </div>
   </section>
   <footer class="pie"><p id="pie-dato"></p></footer>
 </main>
 <div id="tooltip" role="tooltip"></div>
-<script src="datos/musica_datos.js?v=202612101500"></script>
-<script src="assets/dashboard.js?v=202612101500"></script>
+<script src="datos/musica_datos.js?v=202612101800"></script>
+<script src="datos/prospectiva.js?v=202612101800"></script>
+<script src="assets/dashboard.js?v=202612101800"></script>
 </body>
 </html>

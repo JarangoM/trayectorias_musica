@@ -131,3 +131,13 @@ svg text { font-family: var(--sans); }
 .hb .f.clic:hover { background: var(--palido); }
 .hb .f.sel { background: #dbe8f9; outline: 1px solid var(--medio); }
 .hb.hay-sel .f:not(.sel) { opacity: 0.5; }
+
+/* sectores prospectivos */
+.prosp { border-top: 5px solid var(--c); display: flex; flex-direction: column; }
+.prosp .est { align-self: flex-start; display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: var(--palido); color: var(--navy); margin-bottom: 6px; }
+.prosp ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.86rem; }
+.prosp li { margin: 3px 0; }
+.prosp .hoy { font-size: 0.8rem; color: var(--tenue); margin-top: 8px; }
+.prosp .orgs-m { font-size: 0.8rem; color: var(--tenue); margin-top: 8px; }
+.prosp .boton { align-self: flex-start; margin-top: auto; }
+.prosp .esp { flex: 1; }
